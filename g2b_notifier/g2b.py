@@ -128,7 +128,7 @@ ATTACHMENT_SCAN_RESERVE_SECONDS = 60
 ATTACHMENT_SCAN_WORKERS = 4
 # 2026-10-06 요청: 시간 부족·다운로드 실패로 첨부를 못 본 건이 있으면, 수집 상한을 한 회차씩 늘려 가며 다시 본다.
 # 전부 확인한 뒤에 발송한다. 그래도 남는 건(계속 다운로드가 안 되는 파일 등)만 '첨부 미확인' 확인필요로 보낸다.
-# 정시 실행이 길어져도 백업 워크플로와 겹쳐 두 번 발송되지 않도록 워크플로에 concurrency 그룹을 둔다(notify.yml).
+# 정시 실행이 길어져도 백업 워크플로와 겹쳐 두 번 발송되지 않도록 워크플로에 concurrency 그룹을 둔다(docs/notify.yml.example).
 ATTACHMENT_SCAN_ROUNDS = 3
 ATTACHMENT_RETRY_ROUND_SECONDS = 180
 # 업종/지역 공식 API 조회(공고당 2회). 실제 속도는 _throttle의 초당 요청 제한이 정한다.

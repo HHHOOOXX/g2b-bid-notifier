@@ -128,7 +128,7 @@ g2b_notifier/
   cli.py          # CLI 진입점
 test_g2b_api.py   # 워크플로우가 호출하는 진입 스크립트
 apps_script/      # 카드 ✅/❌ 버튼 수신용 Google Apps Script 웹앱
-.github/workflows/notify.yml
+docs/notify.yml.example  # GitHub Actions 워크플로우 예시(실제 사용 시 .github/workflows/notify.yml로 복사)
 ```
 
 ---
@@ -175,5 +175,11 @@ python test_g2b_api.py notify 용역 --dry-run
 - `COMPANY_INDUSTRY_CODES` / `COMPANY_HQ_REGION` — 참가자격(업종/지역) 자동 판별 기준
 - `KR_HOLIDAYS_BY_YEAR` — 연도가 바뀔 때마다 갱신
 
-`.github/workflows/notify.yml`은 공개본이라 자동 실행(cron)을 빼고 수동 실행만 남겨 두었습니다.
+**워크플로우는 `docs/notify.yml.example`에 예시로만 두었습니다.** 실제로 돌리려면 저장소에
+`.github/workflows/notify.yml`로 복사해 넣으세요(예: `mkdir -p .github/workflows && cp docs/notify.yml.example .github/workflows/notify.yml`).
+
+예시 파일은 공개본이라 자동 실행(cron)을 빼고 수동 실행(`workflow_dispatch`)만 남겨 두었습니다.
 정기 실행이 필요하면 `schedule:` 트리거를 다시 넣고, 실행 결과(상태 DB·대시보드)를 커밋하는 단계를 추가하면 됩니다.
+
+워크플로우가 쓰는 시크릿은 아래 환경변수 표와 같습니다. GitHub 저장소 Settings → Secrets and variables → Actions에
+같은 이름으로 등록하면 됩니다(`.env`는 로컬 실행용).

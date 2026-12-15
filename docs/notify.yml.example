@@ -1,0 +1,80 @@
+name: G2B Bid Slack Notify
+
+# 공개본 안내
+# - 운영 중인 원본은 "외부 크론 → workflow_dispatch 호출"을 정시 트리거로 쓰고, GitHub Actions의
+#   schedule 지연에 대비해 내부 백업 스케줄을 한 겹 더 둔 3중 안전망 구조로 돌았다.
+# - 공개 저장소에서는 매일 자동으로 실행되지 않도록 schedule을 빼고 workflow_dispatch(수동 실행)만 남긴다.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Slack 발송 없이 수집/필터링만 실행(동작 확인용)"
+        type: boolean
+        default: true
+      from_date:
+        description: "게시일 시작(YYYY-MM-DD). 비우면 기본 기간(직전 발송일~어제)"
+        type: string
+        default: ""
+      to_date:
+        description: "게시일 끝(YYYY-MM-DD). 비우면 시작일 하루"
+        type: string
+        default: ""
+
+# 같은 시각에 두 번 실행돼도 한 줄로 세운다(중복 발송 방지).
+concurrency:
+  group: g2b-notify
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run daily notification
+        env:
+          PYTHONUNBUFFERED: "1"  # 로그 타임스탬프가 실제 진행 시각을 반영하도록(버퍼링 시 전부 끝난 시각으로 찍힘)
+          G2B_SERVICE_KEY: ${{ secrets.G2B_SERVICE_KEY }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          # 선택: 봇 토큰+채널 ID가 있으면 카드에 못 넣은 공고를 스레드 댓글로 단다(없으면 본문 맨 아래 목록).
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+          # 선택: 공고 카드 피드백 버튼(✅ 적합함 / ❌ 아님). 설치는 apps_script/README.md.
+          FEEDBACK_WEBAPP_URL: ${{ secrets.FEEDBACK_WEBAPP_URL }}
+          FEEDBACK_EXPORT_TOKEN: ${{ secrets.FEEDBACK_EXPORT_TOKEN }}
+          FEEDBACK_LINK_TOKEN: ${{ secrets.FEEDBACK_LINK_TOKEN }}
+          BIZINFO_SERVICE_KEY: ${{ secrets.BIZINFO_SERVICE_KEY }}
+          ALIO_SERVICE_KEY: ${{ secrets.ALIO_SERVICE_KEY }}
+          # 선택: Drive의 제안·검토 폴더를 읽어 제안 이력을 자동 기록(g2b_notifier/proposals.py). 서비스 계정 키 JSON 전체.
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PROPOSAL_FOLDER_ID: ${{ secrets.PROPOSAL_FOLDER_ID }}
+          # 대시보드를 호스팅했다면 그 URL. 비어 있으면 슬랙 메시지에서 링크 블록이 생략된다.
+          DASHBOARD_URL: ${{ secrets.DASHBOARD_URL }}
+          # 입력값을 셸 스크립트에 직접 끼워 넣지 않고 환경변수로 넘긴다(스크립트 인젝션 방지).
+          FROM_DATE: ${{ inputs.from_date }}
+          TO_DATE: ${{ inputs.to_date }}
+        run: |
+          RANGE=()
+          if [ -n "$FROM_DATE" ]; then
+            RANGE=(--from "$FROM_DATE")
+            [ -n "$TO_DATE" ] && RANGE+=(--to "$TO_DATE")
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python test_g2b_api.py notify 용역 --dry-run "${RANGE[@]}"
+          else
+            python test_g2b_api.py notify 용역 "${RANGE[@]}"
+          fi
+
+      # 원본은 실행 결과(data/notifier.db, docs/index.html)를 저장소에 커밋해 다음 실행에서 이어 썼다.
+      # (GitHub Actions에는 영구 서버가 없어 상태 파일 자체를 git으로 버전관리하는 방식)
+      # 공개본은 상태 파일을 포함하지 않으므로 이 단계를 두지 않는다.

@@ -2,7 +2,8 @@
 
 GitHub Actions엔 영구 서버가 없으므로, DB 파일(data/notifier.db) 자체를 repo에 커밋해서
 "이 공고를 이전에 이미 봤는지"를 다음 실행에서도 알 수 있게 한다.
-(워크플로우 마지막 단계에서 git commit/push — .github/workflows/notify.yml 참고)
+(워크플로우 마지막 단계에서 git commit/push — docs/notify.yml.example 참고. 실제 사용 시
+ .github/workflows/notify.yml로 복사한다)
 """
 
 import json
