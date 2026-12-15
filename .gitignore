@@ -1,0 +1,15 @@
+# 시크릿 — 절대 커밋하지 않습니다
+.env
+.env.*
+!.env.example
+
+# 실행 상태·산출물
+data/*.db
+docs/index.html
+preview.html
+
+# 파이썬
+.venv/
+venv/
+__pycache__/
+*.pyc
