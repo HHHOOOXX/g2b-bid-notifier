@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>이정호 — 공공수주 · AI 자동화 포트폴리오</title>
+<meta name="description" content="공공수주 전 과정을 직접 돌린 실무형 전략 담당자 이정호의 인터랙티브 포트폴리오 — n8n 워크플로 3건, 나라장터 입찰공고 자동화 봇, 공공 수주분석 파이프라인, 대학 6건 2.17억 트랙레코드." />
+<meta property="og:title" content="이정호 — 공공수주 · AI 자동화 포트폴리오" />
+<meta property="og:description" content="n8n 워크플로, 입찰공고 자동화 봇, 수주분석 파이프라인, 공공수주 트랙레코드를 직접 눌러 보는 인터랙티브 포트폴리오." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1524'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234da3ff'%3EJH%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#070d16;
+    --bg-2:#0a1524;
+    --panel:#0d1b2d;
+    --panel-2:#112338;
+    --panel-3:#162c47;
+    --line:rgba(146,180,224,.15);
+    --line-2:rgba(146,180,224,.28);
+    --text:#e9f1fb;
+    --muted:#96abc4;
+    --dim:#6d839d;
+    --accent:#4da3ff;
+    --accent-soft:rgba(77,163,255,.14);
+    --teal:#42dfbf;
+    --teal-soft:rgba(66,223,191,.13);
+    --gold:#ffc65c;
+    --gold-soft:rgba(255,198,92,.13);
+    --rose:#ff7d8f;
+    --rose-soft:rgba(255,125,143,.12);
+    --violet:#a68bff;
+    --radius:18px;
+    --maxw:1180px;
+    --mono:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:84px}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size:16px; line-height:1.65; letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 480px at 82% -8%, rgba(77,163,255,.16), transparent 62%),
+      radial-gradient(720px 420px at -10% 18%, rgba(66,223,191,.09), transparent 60%),
+      linear-gradient(rgba(146,180,224,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(146,180,224,.045) 1px, transparent 1px);
+    background-size:auto, auto, 44px 44px, 44px 44px;
+    background-attachment:scroll;
+  }
+  ::selection{background:rgba(77,163,255,.35)}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  h1,h2,h3,h4{margin:0; line-height:1.28; letter-spacing:-0.025em}
+  p{margin:0}
+  button{font:inherit; color:inherit}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(7,13,22,.78);
+    backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:var(--maxw); margin:0 auto; padding:12px 24px; display:flex; align-items:center; gap:20px}
+  .brand{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:-0.02em; color:var(--text); white-space:nowrap; text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand-mark{
+    width:30px; height:30px; border-radius:9px; display:grid; place-items:center;
+    background:linear-gradient(135deg,#4da3ff,#42dfbf); color:#04101f; font-weight:800; font-size:12px; letter-spacing:0;
+  }
+  .brand small{display:block; font-weight:500; font-size:11px; color:var(--dim); letter-spacing:0}
+  .nav-links{display:flex; gap:4px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    color:var(--muted); font-size:13.5px; font-weight:500; padding:8px 11px; border-radius:9px; white-space:nowrap; text-decoration:none;
+  }
+  .nav-links a:hover{color:var(--text); background:rgba(146,180,224,.1); text-decoration:none}
+  .nav-cta{
+    font-size:13px; font-weight:600; padding:8px 13px; border-radius:9px; white-space:nowrap;
+    border:1px solid var(--line-2); color:var(--text) !important; background:var(--panel);
+  }
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 28px; position:relative}
+  .hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase;
+    color:var(--teal); background:var(--teal-soft); border:1px solid rgba(66,223,191,.28); padding:5px 12px; border-radius:999px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--teal); box-shadow:0 0 0 4px rgba(66,223,191,.16)}
+  h1{font-size:clamp(34px,4.6vw,56px); font-weight:800; margin:20px 0 16px; letter-spacing:-0.04em}
+  h1 .sub{display:block; font-size:clamp(19px,2.3vw,27px); font-weight:600; color:var(--muted); margin-top:10px; letter-spacing:-0.02em}
+  .hero-lead{color:#c4d3e5; font-size:17px; max-width:640px}
+  .hero-lead + .hero-lead{margin-top:12px}
+  .hero-lead strong{color:var(--text); font-weight:650}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:11px 18px; border-radius:12px;
+    font-weight:600; font-size:14.5px; border:1px solid var(--line-2); background:var(--panel); color:var(--text);
+    transition:transform .15s ease, border-color .15s ease, background .15s ease; text-decoration:none; cursor:pointer;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-1px); border-color:rgba(77,163,255,.6); background:var(--panel-2)}
+  .btn.primary{background:linear-gradient(135deg,#3d96ff,#2bb8a0); color:#04101f; border-color:transparent}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn svg{width:15px; height:15px; flex:none}
+  .hero-meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .pill{
+    font-size:12.5px; color:var(--muted); border:1px solid var(--line); background:rgba(13,27,45,.72);
+    padding:5px 11px; border-radius:999px;
+  }
+
+  /* hero terminal card */
+  .term{
+    background:linear-gradient(180deg, rgba(17,35,56,.96), rgba(10,21,36,.96));
+    border:1px solid var(--line-2); border-radius:20px; overflow:hidden;
+    box-shadow:0 30px 60px -25px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .term-bar{display:flex; align-items:center; gap:7px; padding:12px 16px; border-bottom:1px solid var(--line); background:rgba(7,13,22,.5)}
+  .term-bar i{width:10px; height:10px; border-radius:50%; background:#2d4460; display:block}
+  .term-bar i:nth-child(1){background:#ff6b6b88}.term-bar i:nth-child(2){background:#ffc65c88}.term-bar i:nth-child(3){background:#42dfbf88}
+  .term-bar span{margin-left:8px; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+  .term-body{padding:18px 18px 20px; font-family:var(--mono); font-size:12.5px; line-height:1.9}
+  .term-line{display:flex; gap:10px}
+  .term-line .k{color:var(--accent); flex:none; min-width:66px}
+  .term-line .v{color:#cbd9ea}
+  .term-line .v em{font-style:normal; color:var(--teal)}
+  .term-flow{display:flex; align-items:center; gap:6px; margin-top:16px; flex-wrap:wrap; padding-top:14px; border-top:1px dashed var(--line-2)}
+  .term-chip{font-family:"Pretendard Variable",sans-serif; font-size:11.5px; padding:4px 9px; border-radius:8px; background:var(--panel-3); color:#cfe0f3; border:1px solid var(--line)}
+  .term-arrow{color:var(--dim); font-size:12px}
+
+  /* ---------- KPI strip ---------- */
+  .kpis{padding:26px 0 8px}
+  .kpi-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+  .kpi{
+    position:relative; background:linear-gradient(180deg, rgba(17,35,56,.85), rgba(11,23,39,.85));
+    border:1px solid var(--line); border-radius:var(--radius); padding:20px 20px 18px; overflow:hidden;
+    transition:border-color .2s ease, transform .2s ease;
+  }
+  .kpi:hover{border-color:rgba(77,163,255,.45); transform:translateY(-2px)}
+  .kpi::before{content:""; position:absolute; inset:0 0 auto 0; height:2px; background:linear-gradient(90deg, var(--accent), var(--teal))}
+  .kpi-num{font-size:clamp(28px,3vw,38px); font-weight:800; letter-spacing:-0.04em; line-height:1.1; color:#fff}
+  .kpi-num .unit{font-size:.52em; font-weight:650; color:var(--accent); margin-left:3px; letter-spacing:0}
+  .kpi-label{margin-top:8px; font-size:14px; font-weight:600; color:#d6e3f3}
+  .kpi-sub{margin-top:4px; font-size:12.5px; color:var(--dim)}
+  .kpi-bar{margin-top:14px; height:5px; border-radius:999px; background:rgba(146,180,224,.14); overflow:hidden}
+  .kpi-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,var(--accent),var(--teal)); transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+
+  /* ---------- sections ---------- */
+  section.block{padding:74px 0 10px}
+  .sec-head{max-width:760px; margin-bottom:26px}
+  .sec-eyebrow{display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--accent); text-transform:uppercase}
+  .sec-eyebrow::before{content:""; width:26px; height:1px; background:var(--accent); opacity:.7}
+  h2{font-size:clamp(25px,3vw,36px); font-weight:800; margin:12px 0 10px; letter-spacing:-0.035em}
+  .sec-lead{color:var(--muted); font-size:15.5px}
+  .sec-lead strong{color:#d9e6f6; font-weight:600}
+
+  .panel{
+    background:linear-gradient(180deg, rgba(17,35,56,.78), rgba(11,23,39,.82));
+    border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+  }
+
+  /* ---------- workflow tabs ---------- */
+  .tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px}
+  .tab{
+    display:flex; align-items:center; gap:10px; padding:11px 16px; border-radius:13px; cursor:pointer;
+    border:1px solid var(--line); background:rgba(13,27,45,.7); color:var(--muted); font-weight:600; font-size:14px;
+    transition:all .18s ease;
+  }
+  .tab:hover{color:var(--text); border-color:var(--line-2)}
+  .tab[aria-selected="true"]{color:#04101f; background:linear-gradient(135deg,#6fb6ff,#4fe0c0); border-color:transparent}
+  .tab .tab-tag{font-family:var(--mono); font-size:11px; font-weight:700; padding:2px 7px; border-radius:6px; background:rgba(146,180,224,.16)}
+  .tab[aria-selected="true"] .tab-tag{background:rgba(4,16,31,.16)}
+
+  .wf-head{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:8px}
+  .wf-title{font-size:19px; font-weight:750}
+  .wf-desc{color:var(--muted); font-size:14.5px; max-width:760px; margin-top:6px}
+  .chips{display:flex; flex-wrap:wrap; gap:7px}
+  .chip{font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:#9ccaff; border:1px solid rgba(77,163,255,.25); white-space:nowrap}
+  .chip.teal{background:var(--teal-soft); color:#8cf0dc; border-color:rgba(66,223,191,.28)}
+  .chip.gold{background:var(--gold-soft); color:#ffd98c; border-color:rgba(255,198,92,.3)}
+  .chip.rose{background:var(--rose-soft); color:#ffb3bd; border-color:rgba(255,125,143,.3)}
+
+  .hint{font-size:12.5px; color:var(--dim); margin:14px 0 8px; display:flex; align-items:center; gap:7px}
+  .hint svg{width:14px; height:14px; color:var(--accent)}
+
+  .node-row{display:flex; align-items:stretch; gap:0; overflow-x:auto; padding:6px 2px 14px; scrollbar-width:thin; scrollbar-color:var(--panel-3) transparent}
+  .node{
+    flex:0 0 152px; text-align:left; cursor:pointer; background:var(--panel); border:1px solid var(--line);
+    border-radius:14px; padding:13px 12px 12px; transition:all .16s ease; position:relative; color:var(--text);
+  }
+  .node:hover{border-color:rgba(77,163,255,.5); transform:translateY(-2px)}
+  .node[aria-selected="true"]{border-color:var(--accent); background:linear-gradient(180deg, rgba(77,163,255,.18), rgba(13,27,45,.9)); box-shadow:0 0 0 3px rgba(77,163,255,.16)}
+  .node .n-tag{font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; color:var(--dim)}
+  .node[aria-selected="true"] .n-tag{color:#9ccaff}
+  .node .n-dot{width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:var(--accent-soft); color:var(--accent); margin:8px 0 8px; font-size:13px}
+  .node[aria-selected="true"] .n-dot{background:linear-gradient(135deg,#4da3ff,#42dfbf); color:#04101f}
+  .node .n-title{font-size:13.5px; font-weight:650; line-height:1.4; letter-spacing:-0.02em}
+  .node .n-arrow{flex:0 0 34px; display:grid; place-items:center; color:var(--dim); font-size:16px; user-select:none}
+  .node .n-arrow::after{content:"→"}
+
+  .node-detail{
+    margin-top:6px; border:1px solid var(--line); border-radius:16px; background:rgba(7,13,22,.55); padding:20px;
+  }
+  .nd-top{display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:6px}
+  .nd-tag{font-family:var(--mono); font-size:11px; color:var(--accent)}
+  .nd-title{font-size:17px; font-weight:750}
+  .nd-desc{color:var(--muted); font-size:14.5px; margin-bottom:14px}
+  .io-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+  .io{border:1px solid var(--line); border-radius:12px; padding:13px 14px; background:rgba(13,27,45,.7)}
+  .io .io-label{font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:flex; align-items:center; gap:6px}
+  .io.in .io-label{color:#8ec2ff}
+  .io.rule .io-label{color:#ffd98c}
+  .io.out .io-label{color:#8cf0dc}
+  .io .io-val{font-size:13.5px; color:#cbd9ea; line-height:1.6; white-space:pre-line}
+  .io .io-val code{font-family:var(--mono); font-size:12px; background:rgba(146,180,224,.12); padding:1px 5px; border-radius:5px}
+
+  .callout{
+    margin-top:16px; border-left:3px solid var(--gold); background:var(--gold-soft);
+    border-radius:0 14px 14px 0; padding:15px 18px; font-size:13.5px; color:#e3d6ba;
+  }
+  .callout b{color:#ffe1a0; font-weight:700; display:block; margin-bottom:3px; font-size:13px}
+  .callout.blue{border-left-color:var(--accent); background:var(--accent-soft); color:#c6dcf8}
+  .callout.blue b{color:#a9d0ff}
+  .callout.teal{border-left-color:var(--teal); background:var(--teal-soft); color:#c3ede5}
+  .callout.teal b{color:#93f0de}
+
+  /* checklist */
+  .checks{margin-top:18px; border:1px solid var(--line); border-radius:16px; padding:18px; background:rgba(7,13,22,.5)}
+  .checks-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px}
+  .checks-title{font-size:15px; font-weight:700}
+  .checks-title span{font-weight:500; color:var(--dim); font-size:12.5px; margin-left:8px}
+  .check-actions{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .sim-btn{
+    cursor:pointer; font-size:12.5px; font-weight:650; padding:7px 13px; border-radius:9px;
+    border:1px solid rgba(66,223,191,.4); background:var(--teal-soft); color:#93f0de;
+  }
+  .sim-btn:hover{background:rgba(66,223,191,.22)}
+  .sim-count{font-family:var(--mono); font-size:12px; color:var(--dim)}
+  .sim-count.done{color:var(--teal)}
+  .check-list{list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(2,1fr); gap:7px}
+  .check-item{
+    display:flex; align-items:flex-start; gap:9px; width:100%; text-align:left; cursor:pointer;
+    background:transparent; border:1px solid transparent; border-radius:9px; padding:7px 8px; font-size:13px; color:#b9c9dc;
+    transition:all .15s ease;
+  }
+  .check-item:hover{background:rgba(146,180,224,.07)}
+  .check-item .box{
+    flex:none; width:18px; height:18px; border-radius:6px; border:1.5px solid var(--line-2); margin-top:1px;
+    display:grid; place-items:center; font-size:11px; color:transparent; transition:all .15s ease;
+  }
+  .check-item[aria-pressed="true"]{color:#dce9f8}
+  .check-item[aria-pressed="true"] .box{background:var(--teal); border-color:var(--teal); color:#04101f}
+  .check-item.pass .box{animation:pop .28s ease}
+  @keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+  /* ---------- bid bot ---------- */
+  .stat-strip{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:18px}
+  .stat-box{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:rgba(13,27,45,.66)}
+  .stat-box .s-num{font-size:21px; font-weight:800; letter-spacing:-0.03em}
+  .stat-box .s-num small{font-size:12px; font-weight:600; color:var(--accent); margin-left:3px}
+  .stat-box .s-label{font-size:12.5px; color:var(--dim); margin-top:2px}
+
+  .flow{display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-bottom:14px}
+  .stage{
+    flex:1 1 128px; min-width:120px; text-align:left; cursor:pointer; border:1px solid var(--line); background:var(--panel);
+    border-radius:13px; padding:12px 12px 11px; transition:all .16s ease; position:relative; color:var(--text);
+  }
+  .stage:hover{border-color:rgba(77,163,255,.5); transform:translateY(-2px)}
+  .stage[aria-selected="true"]{border-color:var(--accent); background:linear-gradient(180deg, rgba(77,163,255,.18), rgba(13,27,45,.92)); box-shadow:0 0 0 3px rgba(77,163,255,.14)}
+  .stage .st-num{font-family:var(--mono); font-size:10.5px; color:var(--dim); letter-spacing:.08em}
+  .stage[aria-selected="true"] .st-num{color:#9ccaff}
+  .stage .st-name{font-size:13.5px; font-weight:700; margin-top:6px}
+  .stage .st-sub{font-size:11.5px; color:var(--dim); margin-top:3px; line-height:1.45}
+  .stage-detail{margin-bottom:22px}
+
+  .slack-wrap{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start}
+  .slack-box{border:1px solid var(--line); border-radius:18px; overflow:hidden; background:#101c2c}
+  .slack-head{display:flex; align-items:center; gap:10px; padding:13px 16px; border-bottom:1px solid var(--line); background:rgba(7,13,22,.5)}
+  .slack-hash{width:26px; height:26px; border-radius:8px; background:var(--accent-soft); display:grid; place-items:center; color:var(--accent); font-weight:800}
+  .slack-head b{font-size:14px}
+  .slack-head span{font-size:11.5px; color:var(--dim); margin-left:auto}
+  .slack-tabs{display:flex; gap:6px; padding:12px 14px 0}
+  .slack-tab{
+    cursor:pointer; font-size:12.5px; font-weight:650; padding:7px 12px; border-radius:9px 9px 0 0;
+    border:1px solid transparent; border-bottom:none; background:transparent; color:var(--dim);
+  }
+  .slack-tab:hover{color:var(--text)}
+  .slack-tab[aria-selected="true"]{background:var(--panel-2); border-color:var(--line); color:var(--text)}
+  .slack-body{padding:16px 14px 18px; border-top:1px solid var(--line); background:var(--panel-2); min-height:300px}
+  .slack-msg{border:1px solid var(--line); border-radius:12px; padding:14px; background:#0c1929; margin-bottom:10px}
+  .slack-msg:last-child{margin-bottom:0}
+  .slack-msg .m-kicker{font-size:11px; font-weight:700; letter-spacing:.04em; color:var(--dim); margin-bottom:6px}
+  .slack-msg .m-title{font-size:14.5px; font-weight:700; line-height:1.45}
+  .slack-msg .m-meta{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+  .m-tag{font-size:11px; padding:2px 8px; border-radius:6px; background:rgba(146,180,224,.13); color:#b9cde4}
+  .m-tag.ok{background:var(--teal-soft); color:#8cf0dc}
+  .m-tag.warn{background:var(--gold-soft); color:#ffd98c}
+  .m-tag.no{background:var(--rose-soft); color:#ffb3bd}
+  .slack-msg .m-quote{margin-top:9px; padding:9px 11px; border-left:2px solid var(--accent); background:rgba(77,163,255,.09); border-radius:0 8px 8px 0; font-size:12.5px; color:#c6dcf8}
+  .slack-msg .m-actions{display:flex; gap:6px; margin-top:10px}
+  .m-btn{font-size:11.5px; padding:4px 10px; border-radius:7px; border:1px solid var(--line); background:rgba(146,180,224,.08); color:#b9cde4}
+  .excluded-row{display:flex; align-items:flex-start; gap:10px; padding:10px 12px; border:1px dashed var(--line); border-radius:10px; margin-bottom:8px; font-size:13px; color:#a9bbd0}
+  .excluded-row .x{flex:none; width:20px; height:20px; border-radius:6px; background:var(--rose-soft); color:var(--rose); display:grid; place-items:center; font-size:11px; font-weight:800}
+  .excluded-row small{display:block; color:var(--dim); font-size:11.5px}
+  .example-note{font-size:11.5px; color:var(--dim); margin-top:8px}
+
+  /* ---------- analysis ---------- */
+  .pipe-line{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:18px}
+  .pipe-step{font-size:12.5px; padding:7px 12px; border-radius:10px; border:1px solid var(--line); background:var(--panel); color:#cbd9ea}
+  .pipe-step b{color:var(--accent); font-family:var(--mono); font-size:11px; margin-right:6px}
+  .pipe-arrow{color:var(--dim)}
+
+  .viz-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-bottom:18px}
+  .viz{border:1px solid var(--line); border-radius:16px; padding:18px; background:linear-gradient(180deg, rgba(17,35,56,.78), rgba(11,23,39,.82)); position:relative; overflow:hidden}
+  .viz-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+  .viz-kpi{font-size:30px; font-weight:800; letter-spacing:-0.04em}
+  .viz-kpi small{font-size:14px; font-weight:600; color:var(--muted); margin-left:4px}
+  .viz-label{font-size:13px; color:var(--muted); font-weight:600}
+  .viz-desc{font-size:12.5px; color:var(--dim); margin-top:8px}
+
+  /* timeline viz */
+  .timeline{position:relative; height:44px; margin-top:16px}
+  .timeline-track{position:absolute; left:0; right:0; top:18px; height:8px; border-radius:999px; background:rgba(146,180,224,.14)}
+  .timeline-fill{position:absolute; left:0; top:18px; height:8px; border-radius:999px; width:52.5%; background:linear-gradient(90deg, rgba(77,163,255,.35), var(--accent))}
+  .timeline-band{position:absolute; left:52.5%; top:18px; height:8px; width:22.5%; border-radius:0 999px 999px 0; background:var(--gold-soft); border:1px solid rgba(255,198,92,.4)}
+  .timeline-marker{position:absolute; left:52.5%; top:4px; transform:translateX(-50%); width:2px; height:36px; background:var(--teal)}
+  .timeline-marker span{position:absolute; top:-16px; left:50%; transform:translateX(-50%); font-size:11px; font-weight:700; color:var(--teal); white-space:nowrap}
+  .timeline-ticks{display:flex; justify-content:space-between; margin-top:4px; font-size:10.5px; color:var(--dim); font-family:var(--mono)}
+  .timeline-legend{font-size:11.5px; color:var(--gold); margin-top:4px}
+
+  /* dots viz */
+  .dots{display:flex; align-items:center; gap:8px; margin-top:20px; flex-wrap:wrap}
+  .dot-v{width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:700; background:var(--panel-3); color:#9ab5d3; border:1px solid var(--line)}
+  .dot-v.us{background:linear-gradient(135deg,#4da3ff,#42dfbf); color:#04101f; border-color:transparent}
+  .dots .ratio{margin-left:6px; font-family:var(--mono); font-size:13px; color:var(--muted)}
+
+  /* range gauge */
+  .gauge{margin-top:22px}
+  .gauge-track{position:relative; height:14px; border-radius:999px; background:rgba(146,180,224,.14); overflow:visible}
+  .gauge-zone{position:absolute; top:0; height:14px; left:30.5%; width:2.8%; min-width:8px; border-radius:4px; background:linear-gradient(90deg,var(--teal),var(--accent)); box-shadow:0 0 12px rgba(66,223,191,.5)}
+  .gauge-zone::before,.gauge-zone::after{content:""; position:absolute; top:-4px; bottom:-4px; width:1px; background:rgba(255,255,255,.5)}
+  .gauge-zone::before{left:0}.gauge-zone::after{right:0}
+  .gauge-ticks{display:flex; justify-content:space-between; margin-top:8px; font-family:var(--mono); font-size:10.5px; color:var(--dim)}
+  .gauge-note{font-size:11.5px; color:var(--muted); margin-top:6px}
+
+  /* data bars */
+  .dbars{display:grid; gap:12px; margin-top:16px}
+  .dbar-row .db-top{display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-bottom:5px}
+  .dbar-row .db-top b{color:#dbe8f7; font-weight:700}
+  .dbar{height:10px; border-radius:999px; background:rgba(146,180,224,.12); overflow:hidden}
+  .dbar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#4da3ff,#42dfbf)}
+
+  .signals{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px}
+  .signal{border:1px solid var(--line); border-radius:14px; padding:14px 13px; background:var(--panel); transition:all .16s ease}
+  .signal:hover{border-color:rgba(77,163,255,.5); transform:translateY(-2px)}
+  .signal .sig-code{display:inline-flex; align-items:center; justify-content:center; min-width:34px; padding:2px 6px; border-radius:7px; font-family:var(--mono); font-size:11.5px; font-weight:700; background:var(--accent-soft); color:#9ccaff; margin-bottom:8px}
+  .signal:nth-child(2) .sig-code{background:var(--teal-soft); color:#8cf0dc}
+  .signal:nth-child(3) .sig-code{background:var(--gold-soft); color:#ffd98c}
+  .signal:nth-child(4) .sig-code{background:rgba(166,139,255,.16); color:#c5b4ff}
+  .signal:nth-child(5) .sig-code{background:var(--rose-soft); color:#ffb3bd}
+  .signal h4{font-size:14px; font-weight:750}
+  .signal p{font-size:12px; color:var(--dim); margin-top:5px; line-height:1.55}
+  .signal .sig-use{font-size:12px; color:#bfd1e4; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+
+  /* ---------- track record ---------- */
+  .cycle{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:18px}
+  .cycle span{font-size:12.5px; padding:6px 11px; border-radius:999px; border:1px solid var(--line); background:rgba(13,27,45,.7); color:#cbd9ea}
+  .cycle i{color:var(--dim); font-style:normal; font-size:12px}
+
+  .track-layout{display:grid; grid-template-columns:1fr 1.05fr; gap:18px; align-items:start}
+  .chart-box{padding:20px}
+  .chart-title{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px}
+  .chart-title h3{font-size:16px; font-weight:750}
+  .chart-title span{font-size:12px; color:var(--dim)}
+  .tbar-row{display:grid; grid-template-columns:92px 1fr 74px; align-items:center; gap:10px; margin-bottom:11px; cursor:pointer; border:0; background:transparent; width:100%; text-align:left; padding:5px 6px; border-radius:9px; transition:background .15s ease; color:var(--text)}
+  .tbar-row:hover{background:rgba(146,180,224,.08)}
+  .tbar-row[aria-pressed="true"]{background:rgba(77,163,255,.12)}
+  .tbar-name{font-size:13px; font-weight:650}
+  .tbar-track{height:14px; border-radius:999px; background:rgba(146,180,224,.1); overflow:hidden}
+  .tbar-fill{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#3c8ef0,#42dfbf); width:0; transition:width .9s cubic-bezier(.2,.8,.2,1)}
+  .tbar-row:nth-child(3) .tbar-fill, .tbar-row:nth-child(4) .tbar-fill{background:linear-gradient(90deg,#3c8ef0,#9a86ff)}
+  .tbar-row:nth-child(5) .tbar-fill{background:linear-gradient(90deg,#f0a44b,#ffc65c)}
+  .tbar-row:nth-child(6) .tbar-fill{background:linear-gradient(90deg,#3c8ef0,#42dfbf)}
+  .tbar-amt{font-size:12.5px; font-family:var(--mono); color:#cfe0f3; text-align:right}
+  .total-row{display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid var(--line); margin-top:14px; padding-top:12px}
+  .total-row span{font-size:12.5px; color:var(--muted)}
+  .total-row b{font-size:20px; font-weight:800; letter-spacing:-0.03em}
+  .total-row b small{font-size:12px; font-weight:600; color:var(--accent); margin-left:4px}
+
+  .deal-card{border:1px solid var(--line); border-radius:16px; padding:18px; background:linear-gradient(180deg, rgba(17,35,56,.8), rgba(11,23,39,.84))}
+  .deal-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .deal-top h3{font-size:19px; font-weight:800}
+  .deal-top .amt{font-family:var(--mono); font-size:15px; color:var(--teal); font-weight:700}
+  .deal-roles{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .deal-did{font-size:14px; color:#cbd9ea; margin-top:12px}
+  .deal-res{font-size:13px; color:var(--muted); margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+  .deal-res b{color:#dbe8f7; font-weight:650}
+
+  .decision-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px}
+  .decision{border:1px solid var(--line); border-radius:14px; padding:16px; background:rgba(13,27,45,.66)}
+  .decision b{display:block; font-size:14.5px; margin-bottom:6px}
+  .decision p{font-size:13px; color:var(--muted)}
+
+  /* ---------- appendix ---------- */
+  .skill-table{width:100%; border-collapse:collapse; font-size:13.5px}
+  .skill-table th{text-align:left; font-size:11.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--dim); font-weight:700; padding:10px 12px; border-bottom:1px solid var(--line-2)}
+  .skill-table td{padding:12px 12px; border-bottom:1px solid var(--line); vertical-align:top; color:#cbd9ea}
+  .skill-table td:first-child{font-weight:650; color:#e4eefb; white-space:nowrap}
+  .skill-table .lvl{display:inline-block; font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:7px; white-space:nowrap}
+  .lvl.high{background:var(--teal-soft); color:#8cf0dc}
+  .lvl.mid{background:var(--accent-soft); color:#9ccaff}
+  .lvl.base{background:rgba(146,180,224,.12); color:#a9bbd0}
+  .appendix-grid{display:grid; grid-template-columns:1.2fr .8fr; gap:18px; align-items:start}
+
+  .contact-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:16px}
+  .contact-card{display:flex; flex-direction:column; gap:4px; border:1px solid var(--line); border-radius:14px; padding:15px 16px; background:rgba(13,27,45,.66); color:var(--text); text-decoration:none; transition:all .16s ease}
+  .contact-card:hover{border-color:rgba(77,163,255,.5); transform:translateY(-2px); text-decoration:none}
+  .contact-card span{font-size:11.5px; color:var(--dim); letter-spacing:.04em}
+  .contact-card b{font-size:14px; font-weight:650; word-break:break-all}
+  .contact-card small{font-size:11.5px; color:var(--muted)}
+
+  footer{margin-top:70px; border-top:1px solid var(--line); padding:26px 0 40px; color:var(--dim); font-size:12.5px}
+  .foot-in{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  /* reveal */
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .6s ease, transform .6s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1; transform:none; transition:none}
+    *{animation:none !important; transition:none !important}
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .hero-grid{grid-template-columns:1fr; gap:28px}
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .signals{grid-template-columns:repeat(3,1fr)}
+    .track-layout{grid-template-columns:1fr}
+    .slack-wrap{grid-template-columns:1fr}
+    .appendix-grid{grid-template-columns:1fr}
+    .stat-strip{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:720px){
+    .wrap{padding:0 18px}
+    .nav-in{padding:10px 18px; gap:10px}
+    .brand small{display:none}
+    .nav-links a:not(.nav-cta){display:none}
+    .nav-cta{margin-left:auto}
+    .hero{padding:46px 0 18px}
+    section.block{padding:54px 0 6px}
+    .kpi-grid{grid-template-columns:1fr 1fr; gap:10px}
+    .kpi{padding:16px}
+    .viz-grid{grid-template-columns:1fr}
+    .signals{grid-template-columns:1fr 1fr}
+    .io-grid{grid-template-columns:1fr}
+    .check-list{grid-template-columns:1fr}
+    .decision-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+    .stat-strip{grid-template-columns:1fr 1fr; gap:8px}
+    .skill-table td:first-child{white-space:normal}
+    .node{flex-basis:132px}
+  }
+  @media (max-width:480px){
+    .kpi-grid{grid-template-columns:1fr}
+    .signals{grid-template-columns:1fr}
+    .tbar-row{grid-template-columns:80px 1fr 62px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="이정호 포트폴리오 홈">
+      <span class="brand-mark">JH</span>
+      <span>이정호<small>공공수주 · AI 자동화 포트폴리오</small></span>
+    </a>
+    <nav class="nav-links" aria-label="섹션 이동">
+      <a href="#workflows">n8n 워크플로</a>
+      <a href="#bidbot">입찰 봇</a>
+      <a href="#analysis">수주분석</a>
+      <a href="#track">트랙레코드</a>
+      <a href="#appendix">부록</a>
+      <a class="nav-cta" href="https://github.com/HHHOOOXX" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot"></span>Portfolio · 2026.12</span>
+          <h1>이정호
+            <span class="sub">공공수주 전 과정을 직접 돌린 실무형 전략 담당자</span>
+          </h1>
+          <p class="hero-lead">공공수주는 공고를 찾는 일에서 시작해 참가자격 검토, 견적과 수익성 판단, 투찰, 계약, 정산으로 끝납니다. 데이원컴퍼니 AX사업기획실(공공사업그룹)에서 8개월 동안 이 전 과정을 직접 돌렸고, 그 안에서 매일 반복되던 <strong>공고 탐색(하루 90분)과 계약 서류 작업(평균 4일)을 각각 10분과 1일로</strong> 줄였습니다.</p>
+          <p class="hero-lead">줄인 시간은 다시 판단에 썼습니다. 나라장터 102주 개찰결과 <strong>309,418건</strong>과 입찰공고 <strong>44,755건</strong>을 정규화해 어느 발주처에 먼저 접근할지 정하는 수주분석 파이프라인을 만들고 있습니다.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#workflows">만든 것 먼저 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a class="btn" href="https://github.com/HHHOOOXX/g2b-bid-notifier" target="_blank" rel="noopener">g2b-bid-notifier 저장소 ↗</a>
+            <a class="btn" href="https://public.tableau.com/app/profile/jeongho.lee/viz/b2g_charts" target="_blank" rel="noopener">Tableau 대시보드 ↗</a>
+          </div>
+          <div class="hero-meta">
+            <span class="pill">데이원컴퍼니 AX사업기획실(공공사업그룹) · 2026.04–2026.12</span>
+            <span class="pill">한국외국어대학교 수학과 학사</span>
+            <span class="pill">Python · SQL · n8n · Slack API</span>
+          </div>
+        </div>
+
+        <div class="term" aria-label="만든 것 요약">
+          <div class="term-bar"><i></i><i></i><i></i><span>jeongho/portfolio · overview</span></div>
+          <div class="term-body">
+            <div class="term-line"><span class="k">[수집]</span><span class="v">나라장터 입찰공고·사전규격 · 기업마당 · 기관 게시판 <em>12곳</em></span></div>
+            <div class="term-line"><span class="k">[판정]</span><span class="v">확실포함 / 확인필요(근거 포함) / 제외</span></div>
+            <div class="term-line"><span class="k">[자동화]</span><span class="v">강사 계약 5단계 · 견적서 <em>27노드</em> · 안내 메일</span></div>
+            <div class="term-line"><span class="k">[분석]</span><span class="v"><em>102주</em> · 개찰 <em>309,418건</em> → S0~S4 신호</span></div>
+            <div class="term-line"><span class="k">[수주]</span><span class="v">대학 6건 · 합계 <em>2억 1,716만 원</em></span></div>
+            <div class="term-flow" aria-hidden="true">
+              <span class="term-chip">수집</span><span class="term-arrow">→</span>
+              <span class="term-chip">정규화</span><span class="term-arrow">→</span>
+              <span class="term-chip">판정</span><span class="term-arrow">→</span>
+              <span class="term-chip">자동화</span><span class="term-arrow">→</span>
+              <span class="term-chip">수주분석</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KPI ================= -->
+  <section class="kpis" aria-label="4대 임팩트 KPI">
+    <div class="wrap">
+      <div class="kpi-grid">
+        <div class="kpi reveal">
+          <div class="kpi-num"><span data-count="89" data-decimals="0">0</span><span class="unit">%</span></div>
+          <div class="kpi-label">공고 탐색 리드타임 단축</div>
+          <div class="kpi-sub">하루 90분 → 10분 · g2b-bid-notifier</div>
+          <div class="kpi-bar"><i data-w="0.89"></i></div>
+        </div>
+        <div class="kpi reveal">
+          <div class="kpi-num"><span data-count="309418" data-decimals="0">0</span><span class="unit">건</span></div>
+          <div class="kpi-label">개찰결과 정규화 (102주)</div>
+          <div class="kpi-sub">입찰공고 44,755건 · DuckDB → BigQuery</div>
+          <div class="kpi-bar"><i data-w="1"></i></div>
+        </div>
+        <div class="kpi reveal">
+          <div class="kpi-num"><span data-count="75" data-decimals="0">0</span><span class="unit">%</span></div>
+          <div class="kpi-label">계약 처리 리드타임 단축</div>
+          <div class="kpi-sub">평균 4일 → 1일 (최대 2일) · 3일 만에 구축</div>
+          <div class="kpi-bar"><i data-w="0.75"></i></div>
+        </div>
+        <div class="kpi reveal">
+          <div class="kpi-num"><span data-count="2.17" data-decimals="2">0</span><span class="unit">억</span></div>
+          <div class="kpi-label">대학 입찰·역제안 수주 6건</div>
+          <div class="kpi-sub">합계 2억 1,716만 원 · 공고 판단→정산</div>
+          <div class="kpi-bar"><i data-w="1"></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 01 WORKFLOWS ================= -->
+  <section class="block" id="workflows">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">01 — n8n Workflows</div>
+        <h2>n8n 워크플로 실물 포트폴리오</h2>
+        <p class="sec-lead">실제 업무에 투입해 운영한 워크플로 3개입니다. <strong>탭을 고르고 노드를 클릭</strong>하면 각 단계의 입력·검증·출력 예시를 볼 수 있습니다.</p>
+      </div>
+
+      <div class="tabs reveal" role="tablist" aria-label="n8n 워크플로 선택">
+        <button class="tab" role="tab" id="tab-a" aria-controls="wf-a" aria-selected="true" data-wf="a"><span class="tab-tag">A</span>강사 계약 5단계 자동화</button>
+        <button class="tab" role="tab" id="tab-b" aria-controls="wf-b" aria-selected="false" data-wf="b"><span class="tab-tag">B</span>외부 견적서 27노드 엔진</button>
+        <button class="tab" role="tab" id="tab-c" aria-controls="wf-c" aria-selected="false" data-wf="c"><span class="tab-tag">C</span>교육 안내 메일 자동화</button>
+      </div>
+
+      <!-- Workflow A -->
+      <div class="panel wf-panel reveal" id="wf-a" role="tabpanel" aria-labelledby="tab-a">
+        <div class="wf-head">
+          <div>
+            <div class="wf-title">Workflow A · 강사 계약 5단계 자동화</div>
+            <p class="wf-desc">강사·자문 계약 요청 접수부터 계약서 생성, PDF 변환, 전자계약 상신과 드라이브 적재까지 5단계를 n8n과 Slack으로 연결했습니다. 검증을 입구로 옮겨 오류를 되돌리는 왕복을 없앴습니다.</p>
+          </div>
+          <div class="chips">
+            <span class="chip teal">4일 → 1일 (75% 단축)</span>
+            <span class="chip">3일 만에 구축</span>
+            <span class="chip">6건 추가 소통 없이 처리</span>
+          </div>
+        </div>
+        <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>노드를 클릭하면 입력 · 검증 · 출력 예시가 아래에 표시됩니다.</div>
+        <div class="node-row" id="nodes-a" role="tablist" aria-label="Workflow A 노드"></div>
+        <div class="node-detail" id="detail-a" aria-live="polite"></div>
+        <div class="callout"><b>트러블슈팅 — 「뒤늦게 잡기」에서 「입구에서 막기」로</b>초기에는 상신 뒤 검토 단계에서 오류를 잡았습니다. 그러면 되돌리는 왕복이 생기고 요청자·강사·계약 담당자 세 사람의 시간이 같이 나갔습니다. 검증 위치를 가장 앞단으로 옮겨, 필수값이 비면 계약서 생성 자체를 하지 않고 요청자에게 무엇이 비었는지 바로 회신합니다. 차단(필수)과 경고(선택)를 나눠 정상 건이 막히지 않게 했습니다.</div>
+      </div>
+
+      <!-- Workflow B -->
+      <div class="panel wf-panel reveal" id="wf-b" role="tabpanel" aria-labelledby="tab-b" hidden>
+        <div class="wf-head">
+          <div>
+            <div class="wf-title">Workflow B · 외부 견적서 27노드 자동 산출 엔진</div>
+            <p class="wf-desc">Slack 견적요청·웹 입력 양식으로 들어온 요청을 유형별로 분기해 공식 양식 사본을 채우고, 11종 검증을 통과한 건만 견적서 탭만 PDF로 변환해 링크를 회신합니다.</p>
+          </div>
+          <div class="chips">
+            <span class="chip teal">n8n 27노드</span>
+            <span class="chip">검증 항목 11종</span>
+            <span class="chip">요청 접수 → PDF 링크 종단 자동화</span>
+          </div>
+        </div>
+        <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>노드를 클릭하면 입력 · 검증 · 출력 예시가 아래에 표시됩니다.</div>
+        <div class="node-row" id="nodes-b" role="tablist" aria-label="Workflow B 노드"></div>
+        <div class="node-detail" id="detail-b" aria-live="polite"></div>
+
+        <div class="checks">
+          <div class="checks-head">
+            <div class="checks-title">11종 검증 체크리스트 <span>금액이 걸린 자동화 — 모든 항목을 통과해야 다음 단계로</span></div>
+            <div class="check-actions">
+              <span class="sim-count" id="sim-count">0 / 11 통과</span>
+              <button class="sim-btn" id="sim-btn" type="button">검증 시뮬레이션 실행</button>
+            </div>
+          </div>
+          <ul class="check-list" id="check-list"></ul>
+        </div>
+
+        <div class="callout"><b>트러블슈팅 — 내부 페이지가 딸려 나가지 않도록 구조로 막기</b>통합 문서를 통째로 PDF로 내보내면 외부에 나가면 안 되는 원가·마진·내부 P&amp;L 탭까지 붙습니다. 사람이 매번 범위를 판단하는 대신 <strong>견적서 탭만</strong> 탭 단위로 내보내도록 고정했고, 최종 회신 전에 요청자 미리보기 승인 단계를 두었습니다.</div>
+      </div>
+
+      <!-- Workflow C -->
+      <div class="panel wf-panel reveal" id="wf-c" role="tabpanel" aria-labelledby="tab-c" hidden>
+        <div class="wf-head">
+          <div>
+            <div class="wf-title">Workflow C · 교육 안내 메일 자동화 (mail-bot)</div>
+            <p class="wf-desc">회당 30~50명에게 개인별로 다른 안내를 1인 1메일로 발송하고, 발송 대장 기록과 반송(DSN) 추적·재발송까지 자동화했습니다.</p>
+          </div>
+          <div class="chips">
+            <span class="chip teal">회당 30~50명 · 1인 1메일</span>
+            <span class="chip">누락 0건 · 반송 0건</span>
+            <span class="chip">HTML 템플릿 변수 치환</span>
+          </div>
+        </div>
+        <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>노드를 클릭하면 입력 · 검증 · 출력 예시가 아래에 표시됩니다.</div>
+        <div class="node-row" id="nodes-c" role="tablist" aria-label="Workflow C 노드"></div>
+        <div class="node-detail" id="detail-c" aria-live="polite"></div>
+        <div class="callout"><b>트러블슈팅 — 1인 1메일과 숨은참조의 기준, 그리고 반송은 상태값</b>개인별 값이 다르면 1인 1메일, 공통 자료만 보내면 숨은참조 단일 발송으로 기준을 고정했습니다. 반송(DSN·mailer-daemon) 메일을 주기적으로 조회해 원본 명단·연락처와 대조하고 대체 주소로 재발송하며, 발송 대장에 상태(발송·반송·재발송 완료)를 남겨 회차 종료 뒤 누가 못 받았는지 바로 답할 수 있게 했습니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 02 BID BOT ================= -->
+  <section class="block" id="bidbot">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">02 — Bid Notifier</div>
+        <h2>입찰공고 자동화 봇 — g2b-bid-notifier</h2>
+        <p class="sec-lead">공고가 흩어진 5계열 소스를 모아 <strong>오늘 확인할 가치가 있는 공고만, 근거와 함께</strong> Slack으로 전달하는 파이프라인입니다. 하루 90분을 10분으로 줄이고, 실제 수주로 연결됐습니다.</p>
+      </div>
+
+      <div class="stat-strip reveal">
+        <div class="stat-box"><div class="s-num">90분 → 10분</div><div class="s-label">공고 탐색 리드타임 (89% 단축)</div></div>
+        <div class="stat-box"><div class="s-num">12<small>곳</small></div><div class="s-label">기관·대학 게시판 추가 커버</div></div>
+        <div class="stat-box"><div class="s-num">3중<small>안전망</small></div><div class="s-label">GitHub Actions + 외부 크론 + 내부 백업</div></div>
+        <div class="stat-box"><div class="s-num">7단<small>아키텍처</small></div><div class="s-label">수집 → 판정 → 전달 · 공휴일 자동 스킵</div></div>
+      </div>
+
+      <div class="reveal">
+        <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>7단계 중 단계를 클릭하면 자세히 볼 수 있습니다.</div>
+        <div class="flow" id="bid-flow" role="tablist" aria-label="입찰 봇 7단 아키텍처"></div>
+        <div class="node-detail stage-detail" id="bid-detail" aria-live="polite"></div>
+      </div>
+
+      <div class="slack-wrap reveal">
+        <div class="slack-box" aria-label="Slack Block Kit 알림 카드 미리보기">
+          <div class="slack-head"><span class="slack-hash">#</span><b>입찰공고-알림</b><span>Slack Block Kit 미리보기 · 가상 예시</span></div>
+          <div class="slack-tabs" role="tablist" aria-label="3단 판정 미리보기">
+            <button class="slack-tab" role="tab" id="st-ok" aria-controls="sp-ok" aria-selected="true" data-slack="ok">확실포함</button>
+            <button class="slack-tab" role="tab" id="st-chk" aria-controls="sp-chk" aria-selected="false" data-slack="chk">확인필요</button>
+            <button class="slack-tab" role="tab" id="st-no" aria-controls="sp-no" aria-selected="false" data-slack="no">제외</button>
+          </div>
+
+          <div class="slack-body" id="sp-ok" role="tabpanel" aria-labelledby="st-ok">
+            <div class="slack-msg">
+              <div class="m-kicker">✅ 오늘의 추천 공고 · 확실포함 2건</div>
+              <div class="m-title">[가상] ○○대학교 — 2026학년도 생성형 AI 교육 콘텐츠 개발 용역</div>
+              <div class="m-meta">
+                <span class="m-tag ok">강한 사업 신호</span>
+                <span class="m-tag">마감 D-12</span>
+                <span class="m-tag">예산 1억 2,000만 원 (예시)</span>
+                <span class="m-tag ok">업종·지역 제한 확인 통과</span>
+              </div>
+              <div class="m-actions"><span class="m-btn">✅ 맞음</span><span class="m-btn">❌ 아님</span></div>
+            </div>
+            <div class="slack-msg">
+              <div class="m-kicker">✅ 오늘의 추천 공고</div>
+              <div class="m-title">[가상] ○○진흥원 — 이러닝 콘텐츠 제작 및 운영 용역</div>
+              <div class="m-meta">
+                <span class="m-tag ok">유사 수주 이력 기반 승격</span>
+                <span class="m-tag">마감 D-9</span>
+                <span class="m-tag">첨부 공고문 자격 문구 확인</span>
+              </div>
+              <div class="m-actions"><span class="m-btn">✅ 맞음</span><span class="m-btn">❌ 아님</span></div>
+            </div>
+            <div class="example-note">※ 카드의 기관명·금액은 모두 가상 예시입니다. 카드의 ✅/❌ 피드백은 판정 가중치 학습에 환류됩니다.</div>
+          </div>
+
+          <div class="slack-body" id="sp-chk" role="tabpanel" aria-labelledby="st-chk" hidden>
+            <div class="slack-msg">
+              <div class="m-kicker">🔎 확인해볼 만한 공고 · 근거 문장 포함</div>
+              <div class="m-title">[가상] ○○공공기관 — 정보화 사업 운영 용역</div>
+              <div class="m-meta"><span class="m-tag warn">확인필요</span><span class="m-tag">마감 D-11</span></div>
+              <div class="m-quote">근거: 「입찰 참가자격: ○○도 내에 소재한 업체로 제한」 — 지역 제한이 있어 파트너사 명의 입찰 검토 대상</div>
+              <div class="m-actions"><span class="m-btn">✅ 맞음</span><span class="m-btn">❌ 아님</span></div>
+            </div>
+            <div class="slack-msg">
+              <div class="m-kicker">🔎 확인해볼 만한 공고 · 파싱 실패도 버리지 않음</div>
+              <div class="m-title">[가상] ○○기관 — 교육 운영 지원 용역</div>
+              <div class="m-meta"><span class="m-tag warn">확인필요 (파싱 실패)</span></div>
+              <div class="m-quote">첨부 공고문(hwp·hwpx·pdf) 텍스트 추출에 실패한 건은 조용히 버리지 않고 근거와 함께 사람에게 넘깁니다.</div>
+            </div>
+          </div>
+
+          <div class="slack-body" id="sp-no" role="tabpanel" aria-labelledby="st-no" hidden>
+            <div class="excluded-row"><span class="x">✕</span><div>[가상] ○○축제 무대 설치 용역<small>제외 사유 — 도메인 상이(무대설치)</small></div></div>
+            <div class="excluded-row"><span class="x">✕</span><div>[가상] ○○청사 시설 유지보수 용역<small>제외 사유 — 도메인 상이(시설공사·유지보수)</small></div></div>
+            <div class="excluded-row"><span class="x">✕</span><div>[가상] ○○ 교육 프로그램 운영 용역<small>제외 사유 — 마감 7일 미만(검토 시간 부족)</small></div></div>
+            <div class="excluded-row"><span class="x">✕</span><div>[가상] ○○ 정보화 용역<small>제외 사유 — 참가 불가 자격(업종·지역 제한)</small></div></div>
+            <div class="example-note">※ 발송 제외 건수는 Slack 카드에 노출하지 않고, 당일 전체 목록 HTML 대시보드(정렬·필터·검색)에서 사유와 함께 볼 수 있습니다.</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3 style="font-size:16px; font-weight:750; margin-bottom:10px;">3단 판정 기준</h3>
+            <div class="slack-msg" style="margin-bottom:8px">
+              <div class="m-title" style="font-size:14px">✅ 확실포함</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:4px">강한 사업 신호를 통과했거나, 과거에 실무자가 고른 공고와 유사해 우선 노출로 승격된 건 → 카드 상단 노출</div>
+            </div>
+            <div class="slack-msg" style="margin-bottom:8px">
+              <div class="m-title" style="font-size:14px">🔎 확인필요</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:4px">신호는 약하지만 애매하게 걸린 건, 제한이 있어 파트너사 명의 입찰을 검토할 만한 건 → 근거 문장과 함께 별도 섹션</div>
+            </div>
+            <div class="slack-msg" style="margin-bottom:0">
+              <div class="m-title" style="font-size:14px">✕ 제외</div>
+              <div style="font-size:13px; color:var(--muted); margin-top:4px">다른 도메인(축제·무대·시설공사·유지보수·감리), 참가 불가 자격, 마감 7일 미만 → 발송 제외</div>
+            </div>
+          </div>
+          <div class="callout"><b>제목 키워드만 보던 1차 버전을 버린 이유</b>‘AI’가 들어간 시설공사 공고가 올라오고, 제목은 ‘정보화 사업’인데 업종 제한에 걸린 공고가 확실포함으로 올라왔습니다. 참가 가능 여부를 결정하는 정보는 제목이 아니라 <strong>업종·지역 제한과 첨부 공고문 본문</strong>에 있었습니다. 그래서 판정을 세 겹(업종 API 대조 → 지역 판정 → 첨부 본문 문구 탐지)으로 바꿨습니다.</div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;">
+        <a class="btn primary" href="https://github.com/HHHOOOXX/g2b-bid-notifier" target="_blank" rel="noopener">GitHub 공개 저장소 — g2b-bid-notifier ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 ANALYSIS ================= -->
+  <section class="block" id="analysis">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">03 — Bid Analysis</div>
+        <h2>공공 수주분석(BA) &amp; 데이터 파이프라인</h2>
+        <p class="sec-lead">알림 봇이 ‘오늘 볼 공고’를 줄여 주지만, <strong>어느 발주처·어느 사업에 제안해야 이기는지</strong>는 알려 주지 않습니다. 102주 개찰결과 309,418건 · 입찰공고 44,755건을 정규화해 5종 발굴 신호를 뽑는 파이프라인입니다. <span style="color:var(--dim)">(DuckDB → BigQuery → Tableau Public)</span></p>
+      </div>
+
+      <div class="pipe-line reveal">
+        <span class="pipe-step"><b>01</b>Open API 백필 (102주)</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>02</b>단위 분리·정규화</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>03</b>정합성 검증 (pytest)</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>04</b>5종 신호 산출 (S0~S4)</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>05</b>대시보드·리포트</span>
+      </div>
+
+      <div class="viz-grid reveal">
+        <div class="viz">
+          <div class="viz-top"><div class="viz-kpi">10.5<small>일</small></div><div class="viz-label">유찰 → 수의계약 전환 중앙값</div></div>
+          <div class="timeline" role="img" aria-label="유찰 후 10.5일 시점에 수의계약 전환 중앙값, 이후 골든타임 구간">
+            <div class="timeline-track"></div>
+            <div class="timeline-fill"></div>
+            <div class="timeline-band"></div>
+            <div class="timeline-marker"><span>10.5일</span></div>
+          </div>
+          <div class="timeline-ticks"><span>0일 (유찰)</span><span>10일</span><span>20일</span></div>
+          <div class="timeline-legend">■ 유찰 직후 열흘이 접근 골든타임</div>
+          <div class="viz-desc">공개 데이터 기준 — 유찰 공고가 수의계약으로 전환되기까지의 중앙값</div>
+        </div>
+
+        <div class="viz">
+          <div class="viz-top"><div class="viz-kpi">3.9<small>: 1</small></div><div class="viz-label">평균 경쟁률</div></div>
+          <div class="dots" role="img" aria-label="참여 업체 평균 3.9곳 대비 우리 1곳">
+            <span class="dot-v">V1</span><span class="dot-v">V2</span><span class="dot-v">V3</span><span class="dot-v">V4</span>
+            <span class="ratio">평균 참여 업체 3.9곳</span>
+          </div>
+          <div class="viz-desc">낙찰률 84~99.7% (초기 개찰 53건 표본) — 참여 업체 수와 투찰률로 이길 구간을 가릅니다.</div>
+        </div>
+
+        <div class="viz">
+          <div class="viz-top"><div class="viz-kpi">30.5~33.3<small>%</small></div><div class="viz-label">Net 공헌이익 (가중평균)</div></div>
+          <div class="gauge" role="img" aria-label="Net 공헌이익 30.5~33.3% 구간">
+            <div class="gauge-track"><div class="gauge-zone"></div></div>
+            <div class="gauge-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
+          </div>
+          <div class="gauge-note">2026년 수주 사업 Net 견적 기준 — 최소 마진 하한선을 감이 아니라 숫자로 고정</div>
+        </div>
+
+        <div class="viz">
+          <div class="viz-top"><div class="viz-kpi">102<small>주</small></div><div class="viz-label">데이터 규모 (2025-01 ~ 2026-12)</div></div>
+          <div class="dbars">
+            <div class="dbar-row">
+              <div class="db-top"><span>개찰결과</span><b>309,418건</b></div>
+              <div class="dbar"><i style="width:100%"></i></div>
+            </div>
+            <div class="dbar-row">
+              <div class="db-top"><span>입찰공고</span><b>44,755건</b></div>
+              <div class="dbar"><i style="width:14.5%"></i></div>
+            </div>
+          </div>
+          <div class="viz-desc">Open API 백필 → 정규화 → 복합키 정합성 검증 통과분</div>
+        </div>
+      </div>
+
+      <h3 style="font-size:17px; font-weight:750; margin:26px 0 12px;" class="reveal">사업발굴 신호 5종 (S0 ~ S4)</h3>
+      <div class="signals reveal">
+        <div class="signal">
+          <span class="sig-code">S0</span>
+          <h4>수행사 교체</h4>
+          <p>발주처별로 기존 수행사가 바뀌는 주기</p>
+          <div class="sig-use">수행사가 바뀌는 시점이 곧 진입 시점</div>
+        </div>
+        <div class="signal">
+          <span class="sig-code">S1</span>
+          <h4>유찰·단독</h4>
+          <p>재입찰로 넘어갔거나 참여가 1곳뿐인 건</p>
+          <div class="sig-use">경쟁이 붙지 않아 수의계약 전환 가능성이 높음</div>
+        </div>
+        <div class="signal">
+          <span class="sig-code">S2</span>
+          <h4>예산증가</h4>
+          <p>전년·기존 대비 배정예산이 늘어난 건</p>
+          <div class="sig-use">신규·확대 사업을 조기에 포착</div>
+        </div>
+        <div class="signal">
+          <span class="sig-code">S3</span>
+          <h4>저경쟁</h4>
+          <p>참여 업체 수가 적고 투찰률이 높은 구간</p>
+          <div class="sig-use">이길 확률이 높은 구간에 제안 집중</div>
+        </div>
+        <div class="signal">
+          <span class="sig-code">S4</span>
+          <h4>신규기관</h4>
+          <p>해당 분야 발주 이력이 없던 기관</p>
+          <div class="sig-use">입찰공고 전 선점 영업 대상</div>
+        </div>
+      </div>
+
+      <div class="callout blue reveal"><b>트러블슈팅 — 1:N 조인에서 지표가 3배로 부풀던 문제</b>개찰결과(참여업체 단위 행)와 입찰공고(공고 단위 행)를 공고번호만으로 붙이면 행이 업체 수만큼 늘어 금액·건수가 3배까지 부풀려졌습니다. 표는 그럴듯한데 숫자가 틀린, 가장 위험한 형태의 오류였습니다. 복합키(공고번호+차수+참여업체)로 단위를 먼저 맞추고, 집계 후 건수·금액이 원본과 일치하는지 pytest로 자동 검증하도록 방어했습니다.</div>
+
+      <div class="panel reveal" style="margin-top:16px">
+        <h3 style="font-size:16px; font-weight:750; margin-bottom:8px;">2027 예산 연계 — 과거 데이터에 내년 예산을 붙인다</h3>
+        <p style="font-size:14px; color:var(--muted)">국회 확정 예산 기준 6개 부처의 AI·교육 예산과 탑다운 전달 경로(상반기 75% 배정, 공모형·나라장터 구분, 리드타임)를 과거 개찰 데이터 위에 얹어 ‘내년에 먼저 갈 곳’을 뽑는 단계입니다.</p>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
+          <a class="btn primary" href="https://public.tableau.com/app/profile/jeongho.lee/viz/b2g_charts" target="_blank" rel="noopener">Tableau Public 대시보드 — b2g_charts ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 04 TRACK RECORD ================= -->
+  <section class="block" id="track">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">04 — Track Record</div>
+        <h2>공공수주 전 사이클 &amp; 역제안 트랙레코드</h2>
+        <p class="sec-lead">2026.04 – 2026.12 · <strong>대학 6건 · 합계 2억 1,716만 원</strong> · 공고 판단부터 정산까지 직접 수행. 입찰·전자시담·견적·역제안 역할을 구분해 표기했습니다.</p>
+      </div>
+
+      <div class="cycle reveal" aria-label="공공수주 전 사이클 6단계">
+        <span>1) 사전규격·공고 수집</span><i>→</i>
+        <span>2) 참가자격·과업 검토</span><i>→</i>
+        <span>3) 견적·수익성 설계</span><i>→</i>
+        <span>4) 제안·투찰(전자시담)</span><i>→</i>
+        <span>5) 계약·정산</span><i>→</i>
+        <span>6) 운영·추가 제안</span>
+      </div>
+
+      <div class="track-layout reveal">
+        <div class="panel chart-box">
+          <div class="chart-title"><h3>대학 6건 수주 규모</h3><span>단위: 만 원</span></div>
+          <div id="tbar-list">
+            <button class="tbar-row" type="button" data-deal="0" aria-pressed="true">
+              <span class="tbar-name">건국대</span><span class="tbar-track"><span class="tbar-fill" data-w="1"></span></span><span class="tbar-amt">6,400</span>
+            </button>
+            <button class="tbar-row" type="button" data-deal="1" aria-pressed="false">
+              <span class="tbar-name">서울시립대</span><span class="tbar-track"><span class="tbar-fill" data-w="0.7469"></span></span><span class="tbar-amt">4,780</span>
+            </button>
+            <button class="tbar-row" type="button" data-deal="2" aria-pressed="false">
+              <span class="tbar-name">전남대</span><span class="tbar-track"><span class="tbar-fill" data-w="0.5156"></span></span><span class="tbar-amt">3,300</span>
+            </button>
+            <button class="tbar-row" type="button" data-deal="3" aria-pressed="false">
+              <span class="tbar-name">한양대</span><span class="tbar-track"><span class="tbar-fill" data-w="0.4831"></span></span><span class="tbar-amt">3,092</span>
+            </button>
+            <button class="tbar-row" type="button" data-deal="4" aria-pressed="false">
+              <span class="tbar-name">건양대</span><span class="tbar-track"><span class="tbar-fill" data-w="0.55"></span></span><span class="tbar-amt">3,520</span>
+            </button>
+            <button class="tbar-row" type="button" data-deal="5" aria-pressed="false">
+              <span class="tbar-name">명지전문대</span><span class="tbar-track"><span class="tbar-fill" data-w="0.0975"></span></span><span class="tbar-amt">624</span>
+            </button>
+          </div>
+          <div class="total-row"><span>합계 · 대학 6건</span><b>2억 1,716만 원 <small>2.17억</small></b></div>
+        </div>
+
+        <div class="deal-card" id="deal-card" aria-live="polite"></div>
+      </div>
+
+      <div class="decision-grid reveal">
+        <div class="decision">
+          <b>규격을 예산에 맞춰 다시 짠다</b>
+          <p>전남대는 예산과 일정이 60시간 운영을 감당하지 못했습니다. 사업을 포기하는 대신 30시간 집중 트랙으로 구조를 바꾸고, 수의계약 한도 안에서 견적을 다시 짰습니다.</p>
+        </div>
+        <div class="decision">
+          <b>이길 수 있는 입찰을 고른다</b>
+          <p>명지전문대는 단독 입찰로 진행해 경쟁 없이 조건 협상 여지를 확보했고, 서울시립대는 전자시담과 비정형 서류 제출을 끝까지 직접 처리했습니다.</p>
+        </div>
+        <div class="decision">
+          <b>운영 중에 다음 계약을 만든다</b>
+          <p>한양대는 운영하면서 나온 요구를 AI 툴 공급 계약(3,092만)으로 역제안했고, 같은 구조를 건양대 신규 특강(3,520만)으로 옮겼습니다.</p>
+        </div>
+      </div>
+
+      <div class="callout blue reveal" style="margin-top:16px"><b>역할의 경계 — 제가 한 일과 팀이 확정한 일</b>계약 규모와 최종 조건은 팀과 RM이 함께 확정합니다. 제 몫은 그 앞단(공고 판단·규격 해석·견적 산출)과 뒷단(서류·전자계약·정산 추적)이었습니다. 위 표도 제가 직접 수행한 범위로만 적었습니다.</div>
+    </div>
+  </section>
+
+  <!-- ================= 05 APPENDIX ================= -->
+  <section class="block" id="appendix">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="sec-eyebrow">05 — Appendix</div>
+        <h2>부록 — 도구 숙련도 &amp; 수치 기준</h2>
+        <p class="sec-lead">과장 없이 실제 수준 그대로 적었습니다.</p>
+      </div>
+
+      <div class="appendix-grid reveal">
+        <div class="panel" style="padding:8px 4px 4px; overflow-x:auto">
+          <table class="skill-table">
+            <thead>
+              <tr><th>분류</th><th>도구 · 기술</th><th>숙련도</th><th>실무 적용</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Data · SQL</td><td>Python, SQL(BigQuery·DuckDB), Pandas</td><td><span class="lvl high">상</span></td><td>개찰·공고 데이터 적재·정제, 복합키 정합성 검증</td></tr>
+              <tr><td>자동화</td><td>n8n, GitHub Actions, Apps Script, Slack API</td><td><span class="lvl high">상</span></td><td>계약 5단계 · 견적 27노드 · 수집 봇 · 메일 발송</td></tr>
+              <tr><td>AI 활용</td><td>Claude Code, Codex, Gemini — 구현·리뷰·교차검증 역할 분리</td><td><span class="lvl high">상</span></td><td>파이프라인 구현, 코드·SQL 약점 점검, 원문 대조</td></tr>
+              <tr><td>BI</td><td>Tableau Public, 정적 HTML 대시보드</td><td><span class="lvl mid">중</span></td><td>수주분석 대시보드, 당일 공고 목록(정렬·필터·검색)</td></tr>
+              <tr><td>문서 처리</td><td>hwp·hwpx·pdf 텍스트 추출, 정규식</td><td><span class="lvl mid">중</span></td><td>첨부 공고문 참가자격 문구 탐지</td></tr>
+              <tr><td>디자인</td><td>Figma</td><td><span class="lvl base">기초</span></td><td>화면 구조·흐름 수준의 와이어프레임 (디자인 시스템 운영 경험 없음)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3 style="font-size:16px; font-weight:750; margin-bottom:10px;">수치의 기준 — 이 페이지를 쓴 방식</h3>
+            <ul style="margin:0; padding-left:18px; font-size:13.5px; color:#c4d3e5; display:grid; gap:8px;">
+              <li>수치는 직접 운영하며 측정한 값만 썼습니다. 계약 금액은 공개 가능한 대학 사업 6건으로 한정했고, 사내 수주·제안 이력, 담당자, 개별 공고 식별자는 표기하지 않았습니다.</li>
+              <li>자동화는 AI와 역할을 나눠 만들었습니다. 무엇을 차단하고 무엇을 남길지 같은 기준·예외 규칙은 제가 정하고, 구현·리팩터링·테스트 작성은 AI와 함께 했습니다.</li>
+              <li>Figma는 와이어프레임 수준이고, 코드로 웹 서비스를 배포해 운영한 경험은 없습니다. 대신 데이터 파이프라인과 업무 자동화는 실제 운영으로 검증했습니다.</li>
+              <li>Slack 알림 카드·요청 예시 등 이 페이지의 예시 데이터는 모두 가상입니다.</li>
+            </ul>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            <h3 style="font-size:15px; font-weight:750; margin-bottom:8px;">학력 · 교육</h3>
+            <p style="font-size:13.5px; color:#c4d3e5">한국외국어대학교 수학과 학사 (2020.03 – 2026.08)</p>
+            <p style="font-size:13px; color:var(--muted); margin-top:6px">AI 서비스 엔지니어 9기 (2026.04) · 제로베이스 PM스쿨 41기 (2025.06) · 하나드림 아카데미 (2024.03) · GVIF (2024.09)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-grid reveal">
+        <a class="contact-card" href="mailto:sjaer1125@naver.com">
+          <span>EMAIL</span><b>sjaer1125@naver.com</b><small>메일 보내기</small>
+        </a>
+        <a class="contact-card" href="https://github.com/HHHOOOXX" target="_blank" rel="noopener">
+          <span>GITHUB</span><b>github.com/HHHOOOXX</b><small>g2b-bid-notifier 공개 저장소</small>
+        </a>
+        <a class="contact-card" href="https://public.tableau.com/app/profile/jeongho.lee/viz/b2g_charts" target="_blank" rel="noopener">
+          <span>TABLEAU PUBLIC</span><b>jeongho.lee — b2g_charts</b><small>수주분석 대시보드</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>이정호 · 공공수주 · AI 자동화 포트폴리오 · 2026.12</span>
+    <span>예시 데이터(Slack 카드·요청 예시)는 모두 가상이며, 수치는 직접 운영하며 측정한 값에 근거합니다.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------------- data ---------------- */
+  var WORKFLOWS = {
+    a: {
+      nodes: [
+        {tag:"01 · TRIGGER", title:"Slack 트리거",
+         desc:"슬랙 계약 요청 메시지를 트리거로 받아 요청을 하나의 형식으로 수집합니다.",
+         input:"예시 — 「○○대학교 ○○특강 강사 계약 요청 / 강의일정 2026-01-15 09:00–18:00 / 강의료 ○○○만원 / 소속·계좌 정보 첨부」",
+         rule:"요청 채널을 하나로 고정해 필드 누락을 방지",
+         output:"정규화된 계약 요청 JSON"},
+        {tag:"02 · VALIDATION GATE", title:"필수값 검증 게이트",
+         desc:"누락·형식 오류를 상신 전에 차단하고 요청자에게 사유를 바로 회신합니다.",
+         input:"계약 요청 JSON",
+         rule:"필수(차단): 계좌·강의 일정·소속 정보 등 누락 시 계약서 생성 중단\n선택(경고): 비어도 상신 가능하나 표시",
+         output:"통과 → 계약서 생성\n차단 → 요청자에게 누락 항목 회신 후 종료"},
+        {tag:"03 · DOCUMENT", title:"Google Docs 계약서 생성",
+         desc:"검증을 통과한 값만 템플릿에 치환해 계약서 문서를 생성합니다.",
+         input:"검증 통과 계약 요청",
+         rule:"필수값이 하나라도 비면 계약서를 만들지 않음",
+         output:"계약서 초안 문서 (Google Docs)"},
+        {tag:"04 · EXPORT", title:"PDF 변환",
+         desc:"생성된 계약서 문서를 PDF로 변환합니다.",
+         input:"계약서 문서",
+         rule:"변환 결과 확인 후 다음 단계로",
+         output:"계약서 PDF"},
+        {tag:"05 · SUBMIT", title:"전자계약 상신 · 드라이브 적재",
+         desc:"확인된 내용으로 전자계약을 상신하고, 규칙 기반 폴더·파일명으로 드라이브에 정리합니다.",
+         input:"계약서 PDF + 계약 요청 값",
+         rule:"상신 전 대조 체크리스트 · 같은 건이 두 곳에 흩어지지 않도록 폴더·파일명 규칙 고정",
+         output:"전자계약 상신 완료 · 드라이브 자동 적재"}
+      ]
+    },
+    b: {
+      nodes: [
+        {tag:"01 · REQUEST", title:"요청 접수",
+         desc:"Slack [견적요청] 커맨드와 웹 입력 양식으로 요청을 받아 요청 대장(quote_requests)에 적재합니다.",
+         input:"예시 — 고객사 ○○기관 / 과정명 ○○ / 일정·시수·인원 / 예산 상한 / 항목·수량·단가",
+         rule:"요청이 메신저·메일·구두로 흩어지지 않도록 접수 채널 고정",
+         output:"quote_requests 1행 (요청 ID 발급)"},
+        {tag:"02 · BRANCH", title:"유형 분기 (3종)",
+         desc:"견적 유형에 따라 공식 양식과 계산 규칙을 분기합니다.",
+         input:"요청 유형 값",
+         rule:"오프라인 과세(천원 절사) / 온라인 과세(절사 없음) / 온라인 콘텐츠 면세(VAT 0)",
+         output:"유형별 양식 템플릿 선택"},
+        {tag:"03 · COMPUTE", title:"단가·부가세·한글 금액·직인 산출",
+         desc:"공식 양식 시트의 사본을 만들고 라벨 앵커로 행을 찾아 항목·수량·단가를 채웁니다.",
+         input:"항목·수량·단가",
+         rule:"공급가 → 천원 절사(ROUNDDOWN -3) → 부가세 10% → 견적금액\n한글 금액 표기 · 직인 반영",
+         output:"견적서 사본 시트 + [OFF]견적산출내역 탭 동시 기록"},
+        {tag:"04 · VALIDATION GATE", title:"11종 검증 게이트",
+         desc:"금액이 걸린 자동화라 검증 항목을 모두 통과한 건만 다음 단계로 보냅니다.",
+         input:"작성된 견적서 사본",
+         rule:"아래 11종 체크리스트 전부 통과해야 진행 — 불일치 시 차단·경고",
+         output:"검증 통과 플래그 · 미통과 건은 사유와 함께 보류"},
+        {tag:"05 · HUMAN GATE", title:"미리보기 승인",
+         desc:"요청자에게 산출 결과 요약을 먼저 보여 주고 승인을 받습니다. 여기서 멈출 수 있습니다.",
+         input:"검증 통과 견적 요약",
+         rule:"사람 승인 전에는 PDF를 만들지 않음",
+         output:"승인 → PDF 변환 / 반려 → [항목 수정]으로 재생성"},
+        {tag:"06 · EXPORT", title:"탭 단위 PDF 변환 · 링크 회신",
+         desc:"견적서 탭만 1~2쪽 PDF로 변환해 드라이브에 저장하고 요청 스레드에 링크를 회신합니다.",
+         input:"승인된 견적서 사본",
+         rule:"내부 탭 삭제 → Drive PDF 변환 → 사본 정리 (내부 탭 미포함)",
+         output:"PDF 링크 · 요청 스레드 회신 · 요청 대장 상태 갱신"}
+      ],
+      checklist: [
+        "수신처·건명·일정·시수·인원 기입 확인",
+        "공급가액 = 인건비 소계 + 일반경비 소계",
+        "천원 이하 절사 (오프라인 전용)",
+        "부가세 10% 또는 면세 표기 일치",
+        "단가×수량 = 세부 합계 불일치 탐지",
+        "항목 수·행 수 일치 & PDF 2쪽 이내",
+        "직인·사업자번호·입금계좌 표기",
+        "발행일 고정 기입 · 유효기간 2주",
+        "원가·내부 P&L 탭 PDF 미포함 (쪽수 검증)",
+        "수의계약 부가세 포함 2,200만 원 초과 경고",
+        "견적산출내역 탭 동시 기록 · 두 탭 합계 일치"
+      ]
+    },
+    c: {
+      nodes: [
+        {tag:"01 · SOURCE", title:"대상자 명단 시트",
+         desc:"이름·주소·개인별 변수가 담긴 명단을 읽어옵니다.",
+         input:"명단 시트 (이름 · 이메일 · 계정 · 회차 · 일정 등 개인별 변수)",
+         rule:"필수 열 누락 여부 사전 확인",
+         output:"대상자 행 목록"},
+        {tag:"02 · TEMPLATE", title:"HTML 템플릿 변수 치환",
+         desc:"HTML 메일 템플릿의 변수 자리에 개인별 값을 치환합니다.",
+         input:"HTML 템플릿 + 개인별 변수",
+         rule:"회차·대상만 바꿔 같은 템플릿 재사용",
+         output:"수신자별 렌더링 HTML"},
+        {tag:"03 · VALIDATION", title:"사전 검증",
+         desc:"주소 형식·중복·필수 변수 누락·발송 대상 수를 발송 전에 확인합니다.",
+         input:"수신자별 렌더링 HTML",
+         rule:"주소 형식 오류 · 중복 수신 · 변수 누락 · 대상 수 불일치 차단",
+         output:"검증 통과 목록 + 발송 대상 수 확정"},
+        {tag:"04 · HUMAN GATE", title:"미리보기 승인",
+         desc:"표본을 렌더링해 발송 전에 승인합니다.",
+         input:"표본 렌더링 결과",
+         rule:"사람 승인 후 발송",
+         output:"발송 승인"},
+        {tag:"05 · SEND", title:"1인 1메일 개별 발송",
+         desc:"회당 30~50명에게 개인별 안내를 1인 1메일로 발송합니다. 공통 자료만 숨은참조 단일 발송을 씁니다.",
+         input:"검증·승인된 수신자 목록",
+         rule:"개인별 값이 다르면 1인 1메일, 공통 자료만 숨은참조",
+         output:"발송 완료"},
+        {tag:"06 · LOG", title:"발송 대장 기록",
+         desc:"누가·언제·어떤 템플릿을 받았는지 발송 대장에 자동 적재합니다.",
+         input:"발송 결과",
+         rule:"원본 명단과 발송 대장을 대조",
+         output:"발송 대장 (발송 상태 기록)"},
+        {tag:"07 · TRACK", title:"DSN 반송 추적 · 재발송",
+         desc:"반송 메일을 조회해 주소를 추출하고, 대체 주소로 다시 보냅니다.",
+         input:"DSN(mailer-daemon) 반송 메일",
+         rule:"원본 명단·담당자 연락처와 대조 → 대체 주소 재발송 · 상태 갱신",
+         output:"발송 · 반송 · 재발송 완료 상태 · 반송 0건 유지"}
+      ]
+    }
+  };
+
+  var BID_STAGES = [
+    {num:"STAGE 01", name:"수집", sub:"5계열 소스",
+     desc:"나라장터 입찰공고·사전규격 API, 기업마당 API, 기관·대학 게시판 12곳, 자체 입찰 플랫폼까지 5계열 소스를 모읍니다.",
+     input:"나라장터 입찰공고·사전규격 · 기업마당 · 기관 게시판 12곳 · 자체 입찰 플랫폼",
+     rule:"공식 API가 없는 게시판은 사이트별 파서로 수집, 이미 있는 공고는 제목 정규화 비교로 중복 제거",
+     output:"오늘 수집된 원시 공고 목록"},
+    {num:"STAGE 02", name:"정규화", sub:"공통 스키마",
+     desc:"소스별로 다른 응답 구조를 공통 입찰공고 스키마로 통일해 판정·포맷 로직을 한 벌만 씁니다.",
+     input:"소스별로 제각각인 응답 구조",
+     rule:"입찰공고 필드명으로 통일 — 이후 판정·포맷 로직 재사용",
+     output:"공통 입찰공고 레코드"},
+    {num:"STAGE 03", name:"1차 필터", sub:"사업 키워드",
+     desc:"사업 키워드로 후보를 줄입니다.",
+     input:"공통 입찰공고 레코드",
+     rule:"교육·이러닝·부트캠프·AI 콘텐츠 등 사업 키워드 통과분만 남김",
+     output:"후보 공고"},
+    {num:"STAGE 04", name:"자격 검증", sub:"세 겹 확인",
+     desc:"참가 가능 여부를 세 겹으로 확인합니다.",
+     input:"후보 공고 + 첨부 공고문",
+     rule:"① 업종제한 API 대조 ② 지역제한 판정 ③ 첨부 공고문(hwp·hwpx·pdf) 참가자격 문구 탐지",
+     output:"자격 판정 근거 (통과·제한·확인불가)"},
+    {num:"STAGE 05", name:"3단 판정", sub:"확실 / 확인 / 제외",
+     desc:"확실포함 / 확인필요(근거 문장 포함) / 제외로 나눕니다. 버리는 대신 근거를 붙여 사람이 보게 합니다.",
+     input:"자격 판정 근거 + 사업 신호",
+     rule:"제외: 다른 도메인·참가 불가 자격·마감 7일 미만 / 파싱 실패 건은 ‘확인필요(파싱 실패)’로 내보냄",
+     output:"확실포함 · 확인필요(근거 문장) · 제외"},
+    {num:"STAGE 06", name:"전달", sub:"Slack + 대시보드",
+     desc:"Slack Block Kit 3섹션과 당일 전체 목록 HTML 대시보드로 전달합니다.",
+     input:"3단 판정 결과 · 중복·차수 정리(SQLite 발송 이력)",
+     rule:"Slack Block Kit 3섹션 · 당일 전체 목록 HTML 대시보드(정렬·필터·검색) · 카드의 ✅/❌ 피드백은 판정 가중치 학습에 환류",
+     output:"Slack 알림 카드 + 당일 대시보드"},
+    {num:"STAGE 07", name:"스케줄", sub:"3중 안전망",
+     desc:"GitHub Actions + 외부 크론 + 내부 백업 3중 안전망으로 매일 돌고, 공휴일은 자동으로 건너뜁니다.",
+     input:"일일 실행 트리거",
+     rule:"GitHub Actions 지연·누락에 대비한 외부 크론 + 내부 백업 · 공휴일 자동 스킵",
+     output:"매일 아침 안정적인 공고 확인"}
+  ];
+
+  var DEALS = [
+    {name:"건국대", amt:"6,400만", amtNum:"6,400만 원", roles:["봇 포착 공고","견적·원가 설계"],
+     did:"자동 수집 봇이 잡은 공고로 제안, 규격 해석과 견적·원가 설계.",
+     res:"수주 · 성과공유회 준비"},
+    {name:"서울시립대", amt:"4,780만", amtNum:"4,780만 원", roles:["입찰·전자시담","비정형 서류","청구·정산"],
+     did:"나라장터 전자시담·투찰, 비정형 서류 제출, 견적서·세금계산서 발행.",
+     res:"수주 · 청구·정산 완료"},
+    {name:"전남대", amt:"3,300만", amtNum:"3,300만 원", roles:["규격 재설계","견적"],
+     did:"예산·일정 제약에 맞춰 60시간을 30시간으로 재설계, 수의계약 한도 내 견적.",
+     res:"수주"},
+    {name:"한양대", amt:"3,092만", amtNum:"3,092만 원", roles:["운영 중 역제안","AI 툴 공급 계약"],
+     did:"운영 중 나온 요구를 포착해 AI 툴 공급 계약으로 역제안.",
+     res:"추가 수주"},
+    {name:"건양대", amt:"3,520만", amtNum:"3,520만 원", roles:["신규 AX 특강","견적·제안"],
+     did:"기존 고객 흐름에 맞춘 신규 AX 특강 견적·제안.",
+     res:"신규 수주"},
+    {name:"명지전문대", amt:"624만", amtNum:"624만 원", roles:["제안서 보조","단독 입찰","비용 협상·정산"],
+     did:"제안서 보조, 단독 입찰, 비용 협상과 정산 계약.",
+     res:"수주 · 정산 완료"}
+  ];
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function $(sel, root){ return (root||document).querySelector(sel); }
+  function $all(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); }
+
+  /* ---------------- KPI count-up & bars ---------------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var dec = parseInt(el.getAttribute("data-decimals") || "0", 10);
+    var start = null, dur = 1200;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      var v = target * eased;
+      el.textContent = dec > 0 ? v.toFixed(dec) : Math.round(v).toLocaleString("ko-KR");
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = dec > 0 ? target.toFixed(dec) : Math.round(target).toLocaleString("ko-KR");
+    }
+    requestAnimationFrame(step);
+  }
+
+  var viewed = new WeakSet();
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting) return;
+      var el = en.target;
+      io.unobserve(el);
+      if(el.hasAttribute("data-count")) animateCount(el);
+      el.classList.add("in");
+    });
+  }, {threshold:0.18}) : null;
+
+  if(io){
+    $all("[data-count]").forEach(function(el){ io.observe(el); });
+    $all(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    $all("[data-count]").forEach(animateCount);
+    $all(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+  // bars
+  window.addEventListener("load", function(){
+    setTimeout(function(){
+      $all(".kpi-bar i").forEach(function(b){ b.style.width = (parseFloat(b.getAttribute("data-w"))*100) + "%"; });
+      $all(".tbar-fill").forEach(function(b){ b.style.width = (parseFloat(b.getAttribute("data-w"))*100) + "%"; });
+    }, 250);
+  });
+
+  /* ---------------- workflow tabs ---------------- */
+  function renderDetail(container, node){
+    container.innerHTML =
+      '<div class="nd-top"><span class="nd-tag">' + esc(node.tag) + '</span><h4 class="nd-title">' + esc(node.title) + '</h4></div>' +
+      '<p class="nd-desc">' + esc(node.desc) + '</p>' +
+      '<div class="io-grid">' +
+        '<div class="io in"><div class="io-label">입력 INPUT</div><div class="io-val">' + esc(node.input) + '</div></div>' +
+        '<div class="io rule"><div class="io-label">검증 · 처리 RULE</div><div class="io-val">' + esc(node.rule) + '</div></div>' +
+        '<div class="io out"><div class="io-label">출력 OUTPUT</div><div class="io-val">' + esc(node.output) + '</div></div>' +
+      '</div>';
+  }
+
+  function buildWorkflow(key){
+    var wf = WORKFLOWS[key];
+    var row = $("#nodes-" + key);
+    var detail = $("#detail-" + key);
+    if(!row) return;
+    row.innerHTML = "";
+    wf.nodes.forEach(function(node, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "node";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      btn.innerHTML =
+        '<div class="n-tag">' + esc(node.tag.split(" · ")[0]) + '</div>' +
+        '<div class="n-dot">' + (i + 1) + '</div>' +
+        '<div class="n-title">' + esc(node.title) + '</div>';
+      btn.addEventListener("click", function(){
+        $all(".node", row).forEach(function(n){ n.setAttribute("aria-selected", "false"); });
+        btn.setAttribute("aria-selected", "true");
+        renderDetail(detail, node);
+      });
+      row.appendChild(btn);
+      if(i < wf.nodes.length - 1){
+        var arrow = document.createElement("div");
+        arrow.className = "n-arrow";
+        arrow.setAttribute("aria-hidden", "true");
+        row.appendChild(arrow);
+      }
+    });
+    renderDetail(detail, wf.nodes[0]);
+  }
+
+  ["a", "b", "c"].forEach(buildWorkflow);
+
+  $all(".tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var key = tab.getAttribute("data-wf");
+      $all(".tab").forEach(function(t){
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        var panel = document.getElementById("wf-" + t.getAttribute("data-wf"));
+        if(panel) panel.hidden = !on;
+      });
+    });
+  });
+
+  /* ---------------- checklist ---------------- */
+  var checkList = $("#check-list");
+  var simCount = $("#sim-count");
+  var simBtn = $("#sim-btn");
+  var simTimers = [];
+
+  function updateChecks(){
+    var items = $all(".check-item", checkList);
+    var n = items.filter(function(it){ return it.getAttribute("aria-pressed") === "true"; }).length;
+    simCount.textContent = n + " / " + items.length + " 통과";
+    simCount.classList.toggle("done", n === items.length);
+  }
+
+  if(checkList){
+    WORKFLOWS.b.checklist.forEach(function(text, i){
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "check-item";
+      btn.setAttribute("aria-pressed", "false");
+      btn.innerHTML = '<span class="box" aria-hidden="true">✓</span><span>' + esc(text) + '</span>';
+      btn.addEventListener("click", function(){
+        btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        updateChecks();
+      });
+      li.appendChild(btn);
+      checkList.appendChild(li);
+    });
+    updateChecks();
+
+    simBtn.addEventListener("click", function(){
+      simTimers.forEach(clearTimeout); simTimers = [];
+      var items = $all(".check-item", checkList);
+      items.forEach(function(it){ it.setAttribute("aria-pressed", "false"); it.classList.remove("pass"); });
+      updateChecks();
+      simBtn.disabled = true;
+      simBtn.textContent = "검증 중…";
+      items.forEach(function(it, i){
+        var t = setTimeout(function(){
+          it.setAttribute("aria-pressed", "true");
+          it.classList.add("pass");
+          updateChecks();
+          if(i === items.length - 1){
+            simBtn.disabled = false;
+            simBtn.textContent = "다시 실행";
+          }
+        }, 130 * (i + 1));
+        simTimers.push(t);
+      });
+    });
+  }
+
+  /* ---------------- bid bot stages ---------------- */
+  function renderBidDetail(stage){
+    $("#bid-detail").innerHTML =
+      '<div class="nd-top"><span class="nd-tag">' + esc(stage.num) + '</span><h4 class="nd-title">' + esc(stage.name) + '</h4></div>' +
+      '<p class="nd-desc">' + esc(stage.desc) + '</p>' +
+      '<div class="io-grid">' +
+        '<div class="io in"><div class="io-label">입력 INPUT</div><div class="io-val">' + esc(stage.input) + '</div></div>' +
+        '<div class="io rule"><div class="io-label">처리 RULE</div><div class="io-val">' + esc(stage.rule) + '</div></div>' +
+        '<div class="io out"><div class="io-label">출력 OUTPUT</div><div class="io-val">' + esc(stage.output) + '</div></div>' +
+      '</div>';
+  }
+
+  var bidFlow = $("#bid-flow");
+  if(bidFlow){
+    BID_STAGES.forEach(function(stage, i){
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "stage";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", i === 0 ? "true" : "false");
+      btn.innerHTML =
+        '<div class="st-num">' + esc(stage.num) + '</div>' +
+        '<div class="st-name">' + esc(stage.name) + '</div>' +
+        '<div class="st-sub">' + esc(stage.sub) + '</div>';
+      btn.addEventListener("click", function(){
+        $all(".stage", bidFlow).forEach(function(s){ s.setAttribute("aria-selected", "false"); });
+        btn.setAttribute("aria-selected", "true");
+        renderBidDetail(stage);
+      });
+      bidFlow.appendChild(btn);
+    });
+    renderBidDetail(BID_STAGES[0]);
+  }
+
+  /* ---------------- slack tabs ---------------- */
+  $all(".slack-tab").forEach(function(tab){
+    tab.addEventListener("click", function(){
+      var key = tab.getAttribute("data-slack");
+      $all(".slack-tab").forEach(function(t){
+        var on = t === tab;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        var p = document.getElementById("sp-" + t.getAttribute("data-slack"));
+        if(p) p.hidden = !on;
+      });
+    });
+  });
+
+  /* ---------------- deals ---------------- */
+  var dealCard = $("#deal-card");
+  var dealBtns = $all(".tbar-row");
+
+  function renderDeal(i){
+    var d = DEALS[i];
+    dealCard.innerHTML =
+      '<div class="deal-top"><h3>' + esc(d.name) + '</h3><span class="amt">' + esc(d.amt) + '</span></div>' +
+      '<div class="deal-roles">' + d.roles.map(function(r){ return '<span class="chip teal">' + esc(r) + '</span>'; }).join("") + '</div>' +
+      '<p class="deal-did"><strong style="color:#9ccaff; font-weight:600;">제가 한 일</strong> — ' + esc(d.did) + '</p>' +
+      '<p class="deal-res"><b>결과</b> — ' + esc(d.res) + '</p>';
+    dealBtns.forEach(function(b, j){ b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+  }
+  dealBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){ renderDeal(parseInt(btn.getAttribute("data-deal"), 10)); });
+  });
+  if(dealBtns.length) renderDeal(0);
+})();
+</script>
+</body>
+</html>
