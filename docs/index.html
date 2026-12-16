@@ -354,6 +354,67 @@
   .dbar{height:10px; border-radius:999px; background:rgba(146,180,224,.12); overflow:hidden}
   .dbar i{display:block; height:100%; border-radius:999px; background:linear-gradient(90deg,#4da3ff,#42dfbf)}
 
+  /* ---------- chart 1: budget quadrant ---------- */
+  .quad-filters{display:flex; flex-wrap:wrap; gap:7px; margin:16px 0 14px}
+  .qbtn,.net-tab{
+    display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-size:12.5px; font-weight:650;
+    padding:7px 13px; border-radius:999px; border:1px solid var(--line); background:rgba(13,27,45,.7);
+    color:var(--muted); transition:all .16s ease;
+  }
+  .qbtn:hover,.net-tab:hover{color:var(--text); border-color:var(--line-2)}
+  .qbtn[aria-pressed="true"],.net-tab[aria-pressed="true"]{color:#04101f; background:linear-gradient(135deg,#6fb6ff,#4fe0c0); border-color:transparent}
+  .qbtn .qn{font-family:var(--mono); font-size:11px; opacity:.72}
+  .quad-wrap{display:grid; grid-template-columns:1.5fr 1fr; gap:14px; align-items:start}
+  .quad-canvas{position:relative; border:1px solid var(--line); border-radius:14px; background:rgba(7,13,22,.55); padding:6px 6px 0}
+  .quad-canvas svg{display:block; width:100%; height:auto}
+  .qpt{cursor:pointer; outline:none}
+  .qpt .qdot{transition:opacity .2s ease, stroke-width .2s ease}
+  .qpt:hover .qdot{stroke-width:3}
+  .qpt:focus-visible .qdot{stroke:#fff; stroke-width:3}
+  .quad-tip{
+    position:absolute; z-index:6; pointer-events:none; opacity:0; transform:translate(-50%,-118%);
+    background:#0b1a2c; border:1px solid var(--line-2); border-radius:10px; padding:8px 11px;
+    font-size:12px; line-height:1.55; color:#dbe8f7; white-space:nowrap;
+    box-shadow:0 14px 30px -12px rgba(0,0,0,.9); transition:opacity .12s ease;
+  }
+  .quad-tip.on{opacity:1}
+  .quad-tip b{display:block; color:#fff; font-size:12.5px; margin-bottom:2px}
+  .quad-tip em{font-style:normal; color:var(--teal)}
+  .quad-note{font-size:11.5px; color:var(--dim); margin-top:12px; line-height:1.65}
+  .quad-note b{color:#b9cde4; font-weight:650}
+  .qpanel{border:1px solid var(--line); border-radius:14px; padding:16px 16px 15px; background:rgba(13,27,45,.72); align-self:stretch}
+  .qp-kicker{font-family:var(--mono); font-size:11px; letter-spacing:.1em; color:var(--accent); text-transform:uppercase}
+  .qpanel h4{font-size:16.5px; font-weight:750; margin:7px 0 10px; line-height:1.38}
+  .qp-stats{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:12px}
+  .qp-stat{border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:rgba(7,13,22,.45)}
+  .qp-stat span{display:block; font-size:10.5px; color:var(--dim); margin-bottom:2px}
+  .qp-stat b{font-size:13.5px; font-weight:750; letter-spacing:-0.02em}
+  .qp-list{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+  .qp-list li{font-size:12.5px; color:#c4d3e5; border-left:2px solid var(--line-2); padding-left:9px; line-height:1.5}
+  .qp-list li b{color:#e4eefb; font-weight:650}
+  .qp-list li small{display:block; color:var(--dim); font-size:11px}
+  .qp-move{margin-top:12px; padding-top:11px; border-top:1px dashed var(--line); font-size:12.5px; color:#d9e6f6; line-height:1.62}
+  .qp-move b{display:block; color:var(--teal); font-size:10.5px; letter-spacing:.1em; margin-bottom:4px}
+  .qp-back{margin-top:11px; background:none; border:0; padding:0; cursor:pointer; font-size:11.5px; color:var(--accent)}
+  .qp-empty{font-size:12.5px; color:#c4d3e5; line-height:1.6}
+  .qp-empty b{color:var(--gold)}
+
+  /* ---------- chart 2: net contribution segments ---------- */
+  .net-body{display:grid; grid-template-columns:1.35fr 1fr; gap:14px; align-items:start; margin-top:6px}
+  .net-scale{padding:2px 0 0}
+  .net-row{display:block; width:100%; text-align:left; border:0; background:transparent; padding:0; margin-bottom:15px; cursor:pointer; color:var(--text)}
+  .net-row-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px; font-size:12.5px; color:var(--muted); margin-bottom:6px}
+  .net-row-top b{color:#dbe8f7; font-weight:700; font-size:13px}
+  .net-row-top em{font-style:normal; font-family:var(--mono); font-size:11.5px; color:var(--dim)}
+  .net-track{position:relative; display:block; height:24px; border-radius:9px; background:rgba(146,180,224,.09); border:1px solid var(--line); overflow:hidden}
+  .net-band{position:absolute; top:3px; height:16px; border-radius:6px; background:linear-gradient(90deg,#3c8ef0,#42dfbf); opacity:.38; transition:opacity .2s ease, box-shadow .2s ease}
+  .net-row[aria-pressed="true"] .net-band{opacity:1; box-shadow:0 0 0 2px rgba(66,223,191,.28)}
+  .net-row[aria-pressed="true"] .net-row-top b{color:#fff}
+  .net-avg{position:absolute; top:0; bottom:0; background:rgba(255,198,92,.09); border-left:1px dashed rgba(255,198,92,.7); border-right:1px dashed rgba(255,198,92,.7); pointer-events:none}
+  .net-ticks{display:flex; justify-content:space-between; font-family:var(--mono); font-size:10.5px; color:var(--dim); margin-top:-4px}
+  .net-legend{font-size:11.5px; color:var(--muted); margin-top:9px}
+  .net-legend i{display:inline-block; width:9px; height:9px; border-radius:3px; background:rgba(255,198,92,.5); margin-right:5px; vertical-align:middle}
+
   .signals{display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px}
   .signal{border:1px solid var(--line); border-radius:14px; padding:14px 13px; background:var(--panel); transition:all .16s ease}
   .signal:hover{border-color:rgba(77,163,255,.5); transform:translateY(-2px)}
@@ -438,6 +499,8 @@
   /* ---------- responsive ---------- */
   @media (max-width:1020px){
     .hero-grid{grid-template-columns:1fr; gap:28px}
+    .quad-wrap{grid-template-columns:1fr}
+    .net-body{grid-template-columns:1fr}
     .kpi-grid{grid-template-columns:repeat(2,1fr)}
     .signals{grid-template-columns:repeat(3,1fr)}
     .track-layout{grid-template-columns:1fr}
@@ -461,6 +524,7 @@
     .check-list{grid-template-columns:1fr}
     .decision-grid{grid-template-columns:1fr}
     .contact-grid{grid-template-columns:1fr}
+    .qp-stats{grid-template-columns:1fr 1fr}
     .stat-strip{grid-template-columns:1fr 1fr; gap:8px}
     .skill-table td:first-child{white-space:normal}
     .node{flex-basis:132px}
@@ -509,7 +573,9 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
             </a>
             <a class="btn" href="https://github.com/HHHOOOXX/g2b-bid-notifier" target="_blank" rel="noopener">g2b-bid-notifier 저장소 ↗</a>
-            <a class="btn" href="https://public.tableau.com/app/profile/jeongho.lee/viz/b2g_charts" target="_blank" rel="noopener">Tableau 대시보드 ↗</a>
+            <a class="btn" href="#analysis">수주분석 대시보드 보기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
           </div>
           <div class="hero-meta">
             <span class="pill">데이원컴퍼니 AX사업기획실(공공사업그룹) · 2026.04–2026.12</span>
@@ -770,7 +836,7 @@
       <div class="sec-head reveal">
         <div class="sec-eyebrow">03 — Bid Analysis</div>
         <h2>공공 수주분석(BA) &amp; 데이터 파이프라인</h2>
-        <p class="sec-lead">알림 봇이 ‘오늘 볼 공고’를 줄여 주지만, <strong>어느 발주처·어느 사업에 제안해야 이기는지</strong>는 알려 주지 않습니다. 102주 개찰결과 309,418건 · 입찰공고 44,755건을 정규화해 5종 발굴 신호를 뽑는 파이프라인입니다. <span style="color:var(--dim)">(DuckDB → BigQuery → Tableau Public)</span></p>
+        <p class="sec-lead">알림 봇이 ‘오늘 볼 공고’를 줄여 주지만, <strong>어느 발주처·어느 사업에 제안해야 이기는지</strong>는 알려 주지 않습니다. 102주 개찰결과 309,418건 · 입찰공고 44,755건을 정규화해 5종 발굴 신호를 뽑고, 여기에 2027년 확정 예산과 2026년 원가 실적을 붙여 <strong>내년에 어디에 집중할지</strong>를 계산했습니다. <span style="color:var(--dim)">(DuckDB → BigQuery → 자체 웹 대시보드)</span></p>
       </div>
 
       <div class="pipe-line reveal">
@@ -810,7 +876,7 @@
             <div class="gauge-track"><div class="gauge-zone"></div></div>
             <div class="gauge-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
           </div>
-          <div class="gauge-note">2026년 수주 사업 Net 견적 기준 — 최소 마진 하한선을 감이 아니라 숫자로 고정</div>
+          <div class="gauge-note">2026년 수주 사업 Net 견적 기준 — 최소 마진 하한선을 감이 아니라 숫자로 고정 · <a href="#net-chart">구간별로 보기 ↓</a></div>
         </div>
 
         <div class="viz">
@@ -829,7 +895,57 @@
         </div>
       </div>
 
-      <h3 style="font-size:17px; font-weight:750; margin:26px 0 12px;" class="reveal">사업발굴 신호 5종 (S0 ~ S4)</h3>
+      <!-- chart 1 -->
+      <div class="panel reveal" id="budget" style="margin-top:24px">
+        <div class="wf-head" style="margin-bottom:2px">
+          <div>
+            <div class="wf-title">차트 1 · 2027 부처별 AI·인재 예산 사분면</div>
+            <p class="wf-desc">X축은 우리 사업(공공·대학·재직자 AI 교육)과 직접 연결되는 <strong>2027 AI·인재 사업 예산</strong>, Y축은 <strong>부처 예산 증감률 − 정부 평균(+13.3%)</strong>입니다. 점 크기가 사업 예산 규모를 나타냅니다. 사분면 버튼으로 걸러 보고, 점을 눌러 부처별 근거를 보세요.</p>
+          </div>
+          <div class="chips"><span class="chip">2026.12.2 국회 확정</span><span class="chip teal">6개 부처</span></div>
+        </div>
+        <div class="quad-filters" role="group" aria-label="사분면 필터">
+          <button class="qbtn" type="button" data-quad="all" aria-pressed="true">전체<span class="qn" data-qn="all">6</span></button>
+          <button class="qbtn" type="button" data-quad="focus" aria-pressed="false">집중공략<span class="qn" data-qn="focus">0</span></button>
+          <button class="qbtn" type="button" data-quad="preempt" aria-pressed="false">선점<span class="qn" data-qn="preempt">0</span></button>
+          <button class="qbtn" type="button" data-quad="defend" aria-pressed="false">수성<span class="qn" data-qn="defend">0</span></button>
+          <button class="qbtn" type="button" data-quad="watch" aria-pressed="false">관망<span class="qn" data-qn="watch">0</span></button>
+        </div>
+        <div class="quad-wrap">
+          <div class="quad-canvas">
+            <svg id="quad-svg" viewBox="0 0 780 440" role="img" aria-label="2027 부처별 AI·인재 사업 예산과 예산 증감률 사분면"></svg>
+            <div class="quad-tip" id="quad-tip" aria-hidden="true"></div>
+          </div>
+          <div class="qpanel" id="quad-panel" aria-live="polite"></div>
+        </div>
+        <p class="quad-note">기준 — <b>2027년도 예산안 및 기금운용계획안</b>(2026.12.2 국회 본회의 의결 확정본). Y축은 부처 총예산 증감률에서 정부 전체 증감률(+13.3%)을 뺀 값이라, 0보다 크면 “정부 평균보다 빠르게 늘었다”는 뜻입니다. 부처별 증감률의 기준연도가 다릅니다 — <b>과기정통부만 2026년 추경 대비</b>, 나머지는 2026년 본예산 대비입니다. X축 금액은 부처 총액이 아니라 우리 사업과 붙는 AI·인재 사업분만 집계한 값이라, 이 사업들만으로 부처 총액을 나눈 비중으로 읽으면 안 됩니다. <b>*산업통상부</b>는 인력양성 세부 단가가 확정 보도자료에 공개되지 않아, X축에 제조AI 전환 사업(3조 7,090억)을 참고값으로 넣었습니다(점선 테두리).</p>
+      </div>
+
+      <!-- chart 2 -->
+      <div class="panel reveal" id="net-chart" style="margin-top:16px">
+        <div class="wf-head" style="margin-bottom:2px">
+          <div>
+            <div class="wf-title">차트 2 · 2026 수주 사업 Net 공헌이익 3구간</div>
+            <p class="wf-desc">같은 ‘수주’라도 원가 구조가 다르면 남는 비율이 달라집니다. 2026년 수주 사업의 Net 견적을 원가 구조로 3구간으로 나누고, 구간마다 <strong>최소 마진 하한선</strong>을 숫자로 고정했습니다. 탭을 눌러 구간을 바꾸면 원가 구조와 하한선 근거가 바뀝니다.</p>
+          </div>
+          <div class="chips"><span class="chip gold">가중평균 30.5~33.3%</span><span class="chip">2026 Net 견적</span></div>
+        </div>
+        <div class="quad-filters" style="margin-top:16px" role="tablist" aria-label="Net 구간 선택">
+          <button class="net-tab" type="button" data-net="all" aria-pressed="true">전체</button>
+          <button class="net-tab" type="button" data-net="vod" aria-pressed="false">VOD 단독 100%</button>
+          <button class="net-tab" type="button" data-net="short" aria-pressed="false">단기·중소 AI 45~70%</button>
+          <button class="net-tab" type="button" data-net="large" aria-pressed="false">대규모 위탁 21~35%</button>
+        </div>
+        <div class="net-body">
+          <div>
+            <div class="net-scale" id="net-scale"></div>
+          </div>
+          <div class="qpanel" id="net-panel" aria-live="polite"></div>
+        </div>
+        <p class="quad-note">Net 공헌이익 = 공급가 − 직접원가. 2026년 수주 사업의 Net 견적서를 원가 구조로 묶어 구간화했고, 개별 사업·기관·금액은 표기하지 않았습니다. 가중평균은 금액 가중이라, 큰 금액이 몰린 구간의 영향이 단건 평균보다 큽니다 — 그래서 30.5~33.3%가 21~35% 구간 안에 놓입니다.</p>
+      </div>
+
+      <h3 style="font-size:17px; font-weight:750; margin:26px 0 12px;" class="reveal">차트 3 · 사업발굴 신호 5종 (S0 ~ S4)</h3>
       <div class="signals reveal">
         <div class="signal">
           <span class="sig-code">S0</span>
@@ -864,14 +980,6 @@
       </div>
 
       <div class="callout blue reveal"><b>트러블슈팅 — 1:N 조인에서 지표가 3배로 부풀던 문제</b>개찰결과(참여업체 단위 행)와 입찰공고(공고 단위 행)를 공고번호만으로 붙이면 행이 업체 수만큼 늘어 금액·건수가 3배까지 부풀려졌습니다. 표는 그럴듯한데 숫자가 틀린, 가장 위험한 형태의 오류였습니다. 복합키(공고번호+차수+참여업체)로 단위를 먼저 맞추고, 집계 후 건수·금액이 원본과 일치하는지 pytest로 자동 검증하도록 방어했습니다.</div>
-
-      <div class="panel reveal" style="margin-top:16px">
-        <h3 style="font-size:16px; font-weight:750; margin-bottom:8px;">2027 예산 연계 — 과거 데이터에 내년 예산을 붙인다</h3>
-        <p style="font-size:14px; color:var(--muted)">국회 확정 예산 기준 6개 부처의 AI·교육 예산과 탑다운 전달 경로(상반기 75% 배정, 공모형·나라장터 구분, 리드타임)를 과거 개찰 데이터 위에 얹어 ‘내년에 먼저 갈 곳’을 뽑는 단계입니다.</p>
-        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px;">
-          <a class="btn primary" href="https://public.tableau.com/app/profile/jeongho.lee/viz/b2g_charts" target="_blank" rel="noopener">Tableau Public 대시보드 — b2g_charts ↗</a>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -960,7 +1068,7 @@
               <tr><td>Data · SQL</td><td>Python, SQL(BigQuery·DuckDB), Pandas</td><td><span class="lvl high">상</span></td><td>개찰·공고 데이터 적재·정제, 복합키 정합성 검증</td></tr>
               <tr><td>자동화</td><td>n8n, GitHub Actions, Apps Script, Slack API</td><td><span class="lvl high">상</span></td><td>계약 5단계 · 견적 27노드 · 수집 봇 · 메일 발송</td></tr>
               <tr><td>AI 활용</td><td>Claude Code, Codex, Gemini — 구현·리뷰·교차검증 역할 분리</td><td><span class="lvl high">상</span></td><td>파이프라인 구현, 코드·SQL 약점 점검, 원문 대조</td></tr>
-              <tr><td>BI</td><td>Tableau Public, 정적 HTML 대시보드</td><td><span class="lvl mid">중</span></td><td>수주분석 대시보드, 당일 공고 목록(정렬·필터·검색)</td></tr>
+              <tr><td>BI</td><td>자체 웹 대시보드(SVG · Vanilla JS), BigQuery 뷰</td><td><span class="lvl mid">중</span></td><td>수주분석 사분면·Net 구간 인터랙티브 차트, 당일 공고 목록(정렬·필터·검색)</td></tr>
               <tr><td>문서 처리</td><td>hwp·hwpx·pdf 텍스트 추출, 정규식</td><td><span class="lvl mid">중</span></td><td>첨부 공고문 참가자격 문구 탐지</td></tr>
               <tr><td>디자인</td><td>Figma</td><td><span class="lvl base">기초</span></td><td>화면 구조·흐름 수준의 와이어프레임 (디자인 시스템 운영 경험 없음)</td></tr>
             </tbody>
@@ -989,11 +1097,11 @@
         <a class="contact-card" href="mailto:sjaer1125@naver.com">
           <span>EMAIL</span><b>sjaer1125@naver.com</b><small>메일 보내기</small>
         </a>
-        <a class="contact-card" href="https://github.com/HHHOOOXX" target="_blank" rel="noopener">
-          <span>GITHUB</span><b>github.com/HHHOOOXX</b><small>g2b-bid-notifier 공개 저장소</small>
+        <a class="contact-card" href="https://github.com/HHHOOOXX/g2b-bid-notifier" target="_blank" rel="noopener">
+          <span>PROJECT</span><b>g2b-bid-notifier</b><small>입찰공고 수집·판별 봇 + 이 페이지</small>
         </a>
-        <a class="contact-card" href="https://public.tableau.com/app/profile/jeongho.lee/viz/b2g_charts" target="_blank" rel="noopener">
-          <span>TABLEAU PUBLIC</span><b>jeongho.lee — b2g_charts</b><small>수주분석 대시보드</small>
+        <a class="contact-card" href="https://github.com/HHHOOOXX" target="_blank" rel="noopener">
+          <span>GITHUB</span><b>github.com/HHHOOOXX</b><small>공개 저장소·코드</small>
         </a>
       </div>
     </div>
@@ -1397,6 +1505,374 @@
       });
     });
   });
+
+  /* ================= chart 1 — 2027 budget quadrant ================= */
+  var GOV_AVG = 13.3, QSPLIT = 10000, NS = "http://www.w3.org/2000/svg";
+  var QMETA = {
+    focus:  {label:"집중공략", color:"#42dfbf", soft:"rgba(66,223,191,.11)", desc:"모멘텀과 규모가 모두 평균을 넣는 곳, 최우선 투찰 대상"},
+    preempt:{label:"선점",    color:"#ffc65c", soft:"rgba(255,198,92,.11)",  desc:"모멘텀은 높고 사업 규모는 작아 사전규격 단계부터 접근할 곳"},
+    defend: {label:"수성",    color:"#4da3ff", soft:"rgba(77,163,255,.11)",  desc:"규모는 크지만 모멘텀이 평균 이하, 레퍼런스로 재계약·업셀링할 곳"},
+    watch:  {label:"관망",    color:"#a68bff", soft:"rgba(166,139,255,.10)", desc:"모멘텀·규모 모두 평균 이하, 모니터링 대상"}
+  };
+  var BUDGET = [
+    {name:"과학기술정보통신부", short:"과기정통부", total:"29조 7,290억", growth:24.8, ai:11697,
+     aiLabel:"AI 포용사회(인재·역량) 1조 1,697억",
+     jobs:[["AI중심대학","1,693억","18개교 → 67개교 확대"],["모두의 AI","2,500억","신규 · 전 국민"],["인공지능융합혁신인재양성","903억","+693억 확대"]],
+     move:"AI중심대학으로 전환하는 대학의 교원 연수·산학 프로젝트가 상반기에 몰립니다. 67개교 전환 대학 명단을 먼저 확보해 개별 접촉하는 쪽이 공고를 기다리는 것보다 빠릅니다."},
+    {name:"교육부", short:"교육부", total:"119조 2,288억", growth:12.1, ai:19576,
+     aiLabel:"미래대응기금 AI 미래인재 1조 9,576억",
+     jobs:[["AI 재도약대학","1,200억","신규 · 성인학습자 1만명"],["대학생 생성형AI 공동구독","200억","신규 · 정부·대학 50:50"],["지역성장 인재양성체계(앵커)","2조 966억","전년 대비 −437억"]],
+     move:"총액은 늘었지만 앵커 시·도분이 −9,393억 줄었습니다. 기존 대학 레퍼런스로 재계약을 지키면서 AI 재도약대학·공동구독 같은 신규 사업으로 옮겨 타는 이중 트랙이 필요합니다."},
+    {name:"고용노동부", short:"고용부", total:"39조 1,401억", growth:3.9, ai:5994,
+     aiLabel:"K-디지털 트레이닝(KDT) 5,994억",
+     jobs:[["K-디지털 트레이닝","5,994억","+781억 · AI 훈련 1만 → 2만명"],["K-뉴딜 아카데미","4,895억","5만명 규모 유지"],["청년 AI 첫 일자리","194억","신규 · 1,000명"]],
+     move:"총액 증가율은 낮지만 AI 훈련만 2배입니다. 훈련기관 위탁(협약·공모)이 가장 직접적인 입구라서 KDT 일정을 최우선으로 추적해야 합니다."},
+    {name:"중소벤처기업부", short:"중기부", total:"18조 2,869억", growth:10.7, ai:2012,
+     aiLabel:"제조AI 신규 2건 합계 2,012억",
+     jobs:[["중소제조기업 피지컬 AI 실증","1,728억","신규"],["제조AI Fellow 양성","284억","신규 · 500명 양성"],["ICT융합 스마트공장","4,682억","+646억 · 1,500개 이상"]],
+     move:"수요기관이 부처가 아니라 중진공·산단공 같은 산하기관입니다. 본청 공고가 아니라 산하기관 공고와 사전규격을 봐야 합니다."},
+    {name:"행정안전부", short:"행안부", total:"86조 2,971억", growth:12.2, ai:534,
+     aiLabel:"AI 정부 실험실 + AI 통합민원 534억",
+     jobs:[["AI 정부 실험실(공무원 AI 도구 직접개발)","331억","신규 · 이용 200 → 6,000명"],["AI 통합민원플랫폼","203억","+185억"],["지방주도형 일드림","3,931억","신규 · 교육·훈련 7.9만명"]],
+     move:"부처 단위 규모는 작지만 2030년까지 AI 챔피언 2만명 계획이 붙어 있습니다. 공무원 AI 교육은 중앙부처·지자체·교육원 단위 소액 공고로 흩어질 가능성이 큽니다."},
+    {name:"산업통상부", short:"산업부", total:"13조 4,281억", growth:42.3, ai:37090, refOnly:true,
+     aiLabel:"제조AI 전환 3조 7,090억 (인력양성 아님 · 참고값)",
+     jobs:[["제조AI 전환·메가프로젝트","3조 7,090억","+119.7%"],["제조 암묵지 AI 솔루션","2,434억","계속"],["5극3특 지역주도 성장","2조 1,338억","+66.7%"]],
+     move:"증감률 1위지만 AI 인력양성 세부 단가가 아직 공개되지 않았습니다. KEIT·산업기술진흥원 공고가 뜨는 대로 사업 단위 금액을 확인해 사분면에 다시 배치해야 합니다."}
+  ];
+  BUDGET.forEach(function(d){
+    var hiY = d.growth > GOV_AVG, hiX = d.ai >= QSPLIT;
+    d.quad = hiY ? (hiX ? "focus" : "preempt") : (hiX ? "defend" : "watch");
+  });
+
+  var QG = {w:780, h:440, ml:70, mr:38, mt:34, mb:64, xMin:300, xMax:50000, yMin:-14, yMax:34};
+  QG.pw = QG.w - QG.ml - QG.mr;
+  QG.ph = QG.h - QG.mt - QG.mb;
+  function qlx(v){ return Math.log10(Math.max(v, QG.xMin)); }
+  function qX(v){ return QG.ml + (qlx(v) - qlx(QG.xMin)) / (qlx(QG.xMax) - qlx(QG.xMin)) * QG.pw; }
+  function qY(v){ return QG.mt + (1 - (v - QG.yMin) / (QG.yMax - QG.yMin)) * QG.ph; }
+  function pct(v){ return (v > 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%"; }
+  function man(v){ return v >= 10000 ? (v / 10000).toFixed(2) + "조" : v.toLocaleString("ko-KR") + "억"; }
+
+  var quadState = {quad:"all", sel:null};
+
+  function qRect(x, y, w, h, fill){
+    return '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(w, 0).toFixed(1) +
+      '" height="' + Math.max(h, 0).toFixed(1) + '" fill="' + fill + '"/>';
+  }
+
+  function quadMarkup(){
+    var xs = qX(QSPLIT), ys = qY(0), out = "";
+    out += qRect(QG.ml, QG.mt, xs - QG.ml, ys - QG.mt, QMETA.preempt.soft);
+    out += qRect(xs, QG.mt, QG.ml + QG.pw - xs, ys - QG.mt, QMETA.focus.soft);
+    out += qRect(QG.ml, ys, xs - QG.ml, QG.mt + QG.ph - ys, QMETA.watch.soft);
+    out += qRect(xs, ys, QG.ml + QG.pw - xs, QG.mt + QG.ph - ys, QMETA.defend.soft);
+
+    [[300, "300억"], [1000, "1,000억"], [3000, "3,000억"], [10000, "1조"], [30000, "3조"]].forEach(function(t){
+      var x = qX(t[0]);
+      out += '<line x1="' + x.toFixed(1) + '" y1="' + QG.mt + '" x2="' + x.toFixed(1) + '" y2="' + (QG.mt + QG.ph) + '" stroke="rgba(146,180,224,.10)"/>';
+      out += '<text x="' + x.toFixed(1) + '" y="' + (QG.mt + QG.ph + 20) + '" text-anchor="middle" fill="#7e93ad" font-size="12.5" font-family="ui-monospace,monospace">' + t[1] + '</text>';
+    });
+    [[-10, "−10%p"], [0, "0"], [10, "+10%p"], [20, "+20%p"], [30, "+30%p"]].forEach(function(t){
+      var y = qY(t[0]);
+      out += '<line x1="' + QG.ml + '" y1="' + y.toFixed(1) + '" x2="' + (QG.ml + QG.pw) + '" y2="' + y.toFixed(1) + '" stroke="rgba(146,180,224,.08)"/>';
+      out += '<text x="' + (QG.ml - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" fill="#7e93ad" font-size="12" font-family="ui-monospace,monospace">' + t[1] + '</text>';
+    });
+
+    out += '<line x1="' + QG.ml + '" y1="' + ys.toFixed(1) + '" x2="' + (QG.ml + QG.pw) + '" y2="' + ys.toFixed(1) + '" stroke="#4da3ff" stroke-width="1.2" stroke-dasharray="5 4" opacity=".5"/>';
+    out += '<line x1="' + xs.toFixed(1) + '" y1="' + QG.mt + '" x2="' + xs.toFixed(1) + '" y2="' + (QG.mt + QG.ph) + '" stroke="#4da3ff" stroke-width="1.2" stroke-dasharray="5 4" opacity=".35"/>';
+    out += '<text x="' + (QG.ml + QG.pw - 4) + '" y="' + (ys - 8).toFixed(1) + '" text-anchor="end" fill="#9ccaff" font-size="11.5">정부 평균 +13.3%</text>';
+    out += '<text x="' + (xs + 7).toFixed(1) + '" y="' + (QG.mt + 14) + '" fill="#9ccaff" font-size="11.5">1조 원</text>';
+
+    out += '<text x="' + (QG.ml + 12) + '" y="' + (QG.mt + 22) + '" fill="' + QMETA.preempt.color + '" font-size="13" font-weight="700" opacity=".85">선점</text>';
+    out += '<text x="' + (QG.ml + QG.pw - 12) + '" y="' + (QG.mt + 22) + '" text-anchor="end" fill="' + QMETA.focus.color + '" font-size="13" font-weight="700" opacity=".85">집중공략</text>';
+    out += '<text x="' + (QG.ml + 12) + '" y="' + (QG.mt + QG.ph - 12) + '" fill="' + QMETA.watch.color + '" font-size="13" font-weight="700" opacity=".85">관망</text>';
+    out += '<text x="' + (QG.ml + QG.pw - 12) + '" y="' + (QG.mt + QG.ph - 12) + '" text-anchor="end" fill="' + QMETA.defend.color + '" font-size="13" font-weight="700" opacity=".85">수성</text>';
+
+    out += '<text x="' + (QG.ml + QG.pw / 2) + '" y="' + (QG.h - 12) + '" text-anchor="middle" fill="#96abc4" font-size="12.5">2027 AI·인재 사업 예산 (억 원 · 로그 스케일)</text>';
+    out += '<text transform="translate(19,' + (QG.mt + QG.ph / 2) + ') rotate(-90)" text-anchor="middle" fill="#96abc4" font-size="12.5">부처 증감률 − 정부 평균(%p)</text>';
+    return out;
+  }
+
+  function showQuadTip(ev, d){
+    var tip = $("#quad-tip"), host = $(".quad-canvas");
+    if(!tip || !host) return;
+    var r = host.getBoundingClientRect();
+    tip.innerHTML = '<b>' + esc(d.name) + '</b>' + pct(d.growth) + ' · ' + (d.growth - GOV_AVG > 0 ? "+" : "−") +
+      Math.abs(d.growth - GOV_AVG).toFixed(1) + '%p<br>' + esc(d.aiLabel) + '<br><em>' + esc(QMETA[d.quad].label) + '</em>';
+    tip.style.left = (ev.clientX - r.left) + "px";
+    tip.style.top = (ev.clientY - r.top) + "px";
+    tip.classList.add("on");
+  }
+  function hideQuadTip(){
+    var tip = $("#quad-tip");
+    if(tip) tip.classList.remove("on");
+  }
+
+  function buildQuad(){
+    var svg = $("#quad-svg");
+    if(!svg) return;
+    svg.innerHTML = quadMarkup();
+    BUDGET.forEach(function(d, i){
+      var x = qX(d.ai), y = qY(d.growth - GOV_AVG), m = QMETA[d.quad];
+      var r = 8 + 11 * Math.sqrt(Math.min(d.ai, 40000) / 40000);
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "qpt");
+      g.setAttribute("tabindex", "0");
+      g.setAttribute("role", "button");
+      g.setAttribute("aria-label", d.name + " — 증감률 " + pct(d.growth) + ", " + d.aiLabel);
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("class", "qdot");
+      c.setAttribute("cx", x.toFixed(1));
+      c.setAttribute("cy", y.toFixed(1));
+      c.setAttribute("r", r.toFixed(1));
+      c.setAttribute("fill", m.color);
+      c.setAttribute("fill-opacity", d.refOnly ? ".2" : ".85");
+      c.setAttribute("stroke", m.color);
+      c.setAttribute("stroke-width", "1.5");
+      c.setAttribute("stroke-opacity", d.refOnly ? ".9" : ".55");
+      if(d.refOnly) c.setAttribute("stroke-dasharray", "4 3");
+      var t = document.createElementNS(NS, "text");
+      if(x > QG.ml + QG.pw - 150 || d.refOnly){
+        t.setAttribute("x", (x - r - 7).toFixed(1));
+        t.setAttribute("y", (y + 4).toFixed(1));
+        t.setAttribute("text-anchor", "end");
+      } else {
+        t.setAttribute("x", x.toFixed(1));
+        t.setAttribute("y", (y - r - 7).toFixed(1));
+        t.setAttribute("text-anchor", "middle");
+      }
+      t.setAttribute("fill", "#dbe8f7");
+      t.setAttribute("font-size", "12.5");
+      t.setAttribute("font-weight", "650");
+      t.setAttribute("pointer-events", "none");
+      t.textContent = d.short + (d.refOnly ? "*" : "");
+      g.appendChild(c);
+      g.appendChild(t);
+      g.addEventListener("mousemove", function(ev){ showQuadTip(ev, d); });
+      g.addEventListener("mouseleave", hideQuadTip);
+      g.addEventListener("click", function(){
+        quadState.sel = (quadState.sel === i) ? null : i;
+        paintQuad();
+      });
+      g.addEventListener("keydown", function(ev){
+        if(ev.key === "Enter" || ev.key === " "){
+          ev.preventDefault();
+          quadState.sel = (quadState.sel === i) ? null : i;
+          paintQuad();
+        }
+      });
+      svg.appendChild(g);
+    });
+    $all("[data-qn]").forEach(function(el){
+      var q = el.getAttribute("data-qn");
+      el.textContent = q === "all" ? BUDGET.length : BUDGET.filter(function(d){ return d.quad === q; }).length;
+    });
+    paintQuad();
+  }
+
+  function quadCard(q){
+    var m = QMETA[q], html = '<div class="qp-kicker" style="color:' + m.color + '">사분면 · ' + m.label + '</div>';
+    html += '<h4>' + m.label + ' — ' + m.desc + '</h4>';
+    if(q === "preempt"){
+      html += '<p class="qp-empty">확정 예산 기준으로 <b>이 사분면에 들어오는 부처가 없습니다.</b> 2027년 증액이 대형 사업군에 몰려 있어서, 선점 대상은 부처가 아니라 <b>개별 신규 사업</b>입니다.</p>';
+      html += '<ul class="qp-list" style="margin-top:10px">' +
+        '<li><b>AI 정부 실험실</b> 331억<small>행안부 · 신규 · 공무원 AI 도구 직접개발</small></li>' +
+        '<li><b>제조AI Fellow</b> 284억<small>중기부 · 신규 · 4대 과기원 교육 + 중소기업 매칭</small></li>' +
+        '<li><b>AI 재도약대학</b> 1,200억<small>교육부 · 신규 · 성인학습자 1만명</small></li>' +
+        '</ul>' +
+        '<div class="qp-move"><b>우리 팀이 할 일</b>사전규격 게시를 키워드로 걸어 두고, 공고가 뜨기 전에 수요기관 담당자와 접점을 만드는 쪽이 맞습니다.</div>';
+      return html;
+    }
+    var list = BUDGET.filter(function(d){ return d.quad === q; });
+    html += '<ul class="qp-list">' + list.map(function(d){
+      return '<li><b>' + esc(d.short) + '</b> ' + pct(d.growth) + ' · ' + esc(d.total) + '<small>' + esc(d.aiLabel) + '</small></li>';
+    }).join("") + '</ul>';
+    var move = {
+      focus: "상반기 배정이 끝나기 전에 움직여야 합니다. 과기정통부는 AI중심대학 전환 대학, 산업부는 KEIT·산업기술진흥원 공고를 따로 추적해야 합니다.",
+      defend: "앵커 시·도분이 −9,393억 줄었습니다. 기존 대학 레퍼런스로 재계약을 지키면서 AI 재도약대학·공동구독으로 옮겨 타는 이중 트랙이 필요합니다.",
+      watch: "총액만 보면 평범하지만 사업 단위로는 다릅니다 — 고용부 KDT는 +15%(AI 훈련 2배), 중기부 제조AI는 신규입니다. 부처 총액이 아니라 사업 라인으로 다시 봐야 합니다."
+    }[q];
+    if(move) html += '<div class="qp-move"><b>우리 팀이 할 일</b>' + move + '</div>';
+    return html;
+  }
+
+  function quadOverview(){
+    return '<div class="qp-kicker">2027 확정 예산 · 부처 6곳</div>' +
+      '<h4>평균보다 빠르게 늘어난 곳은 두 곳뿐입니다</h4>' +
+      '<div class="qp-stats">' +
+        '<div class="qp-stat"><span>정부 전체 증감</span><b>+13.3%</b></div>' +
+        '<div class="qp-stat"><span>집중공략 · 수성 · 관망</span><b>2 · 1 · 3</b></div>' +
+      '</div>' +
+      '<ul class="qp-list">' +
+        '<li><b>과학기술정보통신부</b> +24.8% · AI 포용사회 1조 1,697억<small>AI중심대학이 18개교에서 67개교로 — 대학 단위 수요가 가장 크게 열립니다.</small></li>' +
+        '<li><b>산업통상부</b> +42.3% · 제조AI 전환 3조 7,090억<small>증감률 1위. 다만 AI 인력양성 세부 단가는 아직 공개되지 않았습니다.</small></li>' +
+        '<li><b>교육부</b> +12.1% · AI 미래인재 1조 9,576억<small>AI 신규는 크지만 앵커 시·도분이 −9,393억 줄었습니다.</small></li>' +
+      '</ul>' +
+      '<div class="qp-move"><b>읽는 법</b>점을 누르면 부처별 사업·판단 근거가 열리고, 위 사분면 버튼으로 전략별로 걸러 볼 수 있습니다.</div>';
+  }
+
+  function renderQuadPanel(){
+    var host = $("#quad-panel");
+    if(!host) return;
+    if(quadState.sel !== null){
+      var d = BUDGET[quadState.sel];
+      var m = QMETA[d.quad];
+      host.innerHTML =
+        '<div class="qp-kicker" style="color:' + m.color + '">' + m.label + ' · 부처</div>' +
+        '<h4>' + esc(d.name) + '</h4>' +
+        '<div class="qp-stats">' +
+          '<div class="qp-stat"><span>2027 예산</span><b>' + esc(d.total) + '</b></div>' +
+          '<div class="qp-stat"><span>총예산 증감률</span><b>' + pct(d.growth) + '</b></div>' +
+          '<div class="qp-stat"><span>정부 평균 대비</span><b>' + (d.growth - GOV_AVG > 0 ? "+" : "−") + Math.abs(d.growth - GOV_AVG).toFixed(1) + '%p</b></div>' +
+          '<div class="qp-stat"><span>AI·인재 사업</span><b>' + man(d.ai) + '</b></div>' +
+        '</div>' +
+        '<div class="qp-kicker" style="color:var(--dim); margin-bottom:7px">' + esc(d.aiLabel) + '</div>' +
+        '<ul class="qp-list">' + d.jobs.map(function(j){
+          return '<li><b>' + esc(j[0]) + '</b> ' + esc(j[1]) + '<small>' + esc(j[2]) + '</small></li>';
+        }).join("") + '</ul>' +
+        '<div class="qp-move"><b>우리 팀이 할 일</b>' + esc(d.move) + '</div>' +
+        '<button class="qp-back" type="button" data-qback="1">← 사분면 요약으로</button>';
+      return;
+    }
+    host.innerHTML = quadState.quad === "all" ? quadOverview() : quadCard(quadState.quad);
+  }
+
+  function paintQuad(){
+    $all(".qpt").forEach(function(g, i){
+      var d = BUDGET[i];
+      var dim = quadState.quad !== "all" && d.quad !== quadState.quad;
+      g.style.opacity = (quadState.sel === i || !dim) ? "1" : ".14";
+      g.setAttribute("aria-pressed", quadState.sel === i ? "true" : "false");
+      var c = g.querySelector(".qdot");
+      if(c) c.setAttribute("stroke-width", quadState.sel === i ? "3" : "1.5");
+    });
+    $all("[data-quad]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-quad") === quadState.quad ? "true" : "false");
+    });
+    renderQuadPanel();
+  }
+
+  buildQuad();
+  $all("[data-quad]").forEach(function(b){
+    b.addEventListener("click", function(){
+      quadState.quad = b.getAttribute("data-quad");
+      quadState.sel = null;
+      paintQuad();
+    });
+  });
+  var quadPanelHost = $("#quad-panel");
+  if(quadPanelHost){
+    quadPanelHost.addEventListener("click", function(ev){
+      if(ev.target && ev.target.getAttribute && ev.target.getAttribute("data-qback")){
+        quadState.sel = null;
+        paintQuad();
+      }
+    });
+  }
+
+  /* ================= chart 2 — net contribution segments ================= */
+  var NET_AVG_LO = 30.5, NET_AVG_HI = 33.3;
+  var NET_SEGS = [
+    {id:"vod", label:"VOD 단독", range:"100%", lo:100, hi:100, head:"VOD 단독 100%",
+     name:"온라인 VOD 단독 판매",
+     cost:"원가는 콘텐츠 제작비 한 번뿐입니다. 판매가 늘어도 추가 원가가 붙지 않습니다.",
+     floor:"하한선이 아니라 <b>판매량</b>이 문제입니다. 팔리지 않으면 마진 100%도 의미가 없습니다.",
+     judge:"이미 만든 콘텐츠를 다시 파는 구조인지가 유일한 기준입니다. 신규 제작이 끼면 이 구간이 아닙니다."},
+    {id:"short", label:"단기·중소 AI", range:"45~70%", lo:45, hi:70, head:"단기·중소 AI 45~70%",
+     name:"공공·기업 재직자 단기 특강 · 대학 계절학기",
+     cost:"강사 인건비와 교재·운영비가 원가의 대부분입니다. 인원이 적고 기간이 짧아 고정비가 얇습니다.",
+     floor:"<b>45%</b> — 이 아래로 내려가면 강사 섭외와 품질관리 여력이 사라져 다음 회차 재계약이 끊깁니다.",
+     judge:"단건 마진이 좋아 보여도, 같은 고객의 다음 학기·다음 회차로 이어지는지를 함께 봅니다."},
+    {id:"large", label:"대규모 위탁", range:"21~35%", lo:21, hi:35, head:"대규모 위탁 21~35%",
+     name:"국가R&D · 대형 장기 위탁",
+     cost:"외주 개발·장비·시설·상주 운영 인력이 직접원가로 들어가 마진율이 낮아집니다.",
+     floor:"<b>21%</b> — 손익분기 방어선입니다. 이 아래는 금액이 커도 남는 게 없습니다.",
+     judge:"금액·기간이 커서 가중평균을 끌어올립니다. 이 구간만 늘리면 마진율은 내려가지만 총이익은 커집니다."}
+  ];
+  var netState = {sel:"all"};
+
+  function buildNet(){
+    var host = $("#net-scale");
+    if(!host) return;
+    host.innerHTML = NET_SEGS.map(function(s){
+      var lo = s.lo, w = s.hi - s.lo;
+      if(s.hi >= 97){ lo = 95; w = 5; }
+      else if(w < 6){ lo = s.lo - 2.6; w = 5.2; }
+      return '<button class="net-row" type="button" data-net="' + s.id + '" aria-pressed="false">' +
+        '<span class="net-row-top"><b>' + esc(s.label) + '</b><em>' + esc(s.range) + '</em></span>' +
+        '<span class="net-track">' +
+          '<span class="net-band" style="left:' + lo + '%; width:' + w + '%"></span>' +
+          '<span class="net-avg" style="left:' + NET_AVG_LO + '%; width:' + (NET_AVG_HI - NET_AVG_LO) + '%"></span>' +
+        '</span>' +
+      '</button>';
+    }).join("") +
+    '<div class="net-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>' +
+    '<div class="net-legend"><i></i>금색 점선 구간 = 2026년 가중평균 Net 30.5~33.3% (금액 가중)</div>';
+    paintNet();
+  }
+
+  function netPanel(){
+    var host = $("#net-panel");
+    if(!host) return;
+    if(netState.sel === "all"){
+      host.innerHTML =
+        '<div class="qp-kicker">2026 수주 사업 · Net 견적</div>' +
+        '<h4>구간마다 버는 방식이 다릅니다</h4>' +
+        '<div class="qp-stats">' +
+          '<div class="qp-stat"><span>가중평균 Net</span><b>30.5~33.3%</b></div>' +
+          '<div class="qp-stat"><span>구간</span><b>3개</b></div>' +
+        '</div>' +
+        '<ul class="qp-list">' + NET_SEGS.map(function(s){
+          return '<li><b>' + esc(s.label) + '</b> ' + esc(s.range) + '<small>' + esc(s.name) + '</small></li>';
+        }).join("") + '</ul>' +
+        '<div class="qp-move"><b>읽는 법</b>가중평균이 21~35% 구간 안에 놓이는 건 금액 가중 때문입니다. 단건 마진이 좋은 단기 특강만 늘려도 총이익은 크게 늘지 않고, 대형 위탁만 늘리면 마진율이 떨어집니다 — 사업 믹스로 판단해야 합니다.</div>';
+      return;
+    }
+    var s = NET_SEGS.filter(function(x){ return x.id === netState.sel; })[0];
+    if(!s) return;
+    host.innerHTML =
+      '<div class="qp-kicker">구간 · ' + esc(s.range) + '</div>' +
+      '<h4>' + esc(s.head) + '</h4>' +
+      '<div class="qp-stats">' +
+        '<div class="qp-stat"><span>구간 Net</span><b>' + esc(s.range) + '</b></div>' +
+        '<div class="qp-stat"><span>대표 사업</span><b style="font-size:12.5px">' + esc(s.name) + '</b></div>' +
+      '</div>' +
+      '<ul class="qp-list">' +
+        '<li><b>원가 구조</b><small style="color:#c4d3e5; font-size:12.5px">' + esc(s.cost) + '</small></li>' +
+        '<li><b>최소 마진 하한선</b><small style="color:#c4d3e5; font-size:12.5px">' + s.floor + '</small></li>' +
+        '<li><b>판단 기준</b><small style="color:#c4d3e5; font-size:12.5px">' + esc(s.judge) + '</small></li>' +
+      '</ul>';
+  }
+
+  function paintNet(){
+    $all(".net-row").forEach(function(r){
+      r.setAttribute("aria-pressed", r.getAttribute("data-net") === netState.sel ? "true" : "false");
+    });
+    $all(".net-tab").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-net") === netState.sel ? "true" : "false");
+    });
+    netPanel();
+  }
+
+  buildNet();
+  $all(".net-tab").forEach(function(b){
+    b.addEventListener("click", function(){
+      netState.sel = b.getAttribute("data-net");
+      paintNet();
+    });
+  });
+  var netScaleHost = $("#net-scale");
+  if(netScaleHost){
+    netScaleHost.addEventListener("click", function(ev){
+      var el = ev.target;
+      while(el && el !== netScaleHost && !(el.getAttribute && el.getAttribute("data-net"))) el = el.parentNode;
+      if(el && el.getAttribute && el.getAttribute("data-net")){
+        netState.sel = el.getAttribute("data-net");
+        paintNet();
+      }
+    });
+  }
 
   /* ---------------- deals ---------------- */
   var dealCard = $("#deal-card");
