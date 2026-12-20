@@ -4,9 +4,9 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>이정호 — 공공수주 · AI 자동화 포트폴리오</title>
-<meta name="description" content="공공수주 전 과정을 직접 돌린 실무형 전략 담당자 이정호의 인터랙티브 포트폴리오 — n8n 워크플로 3건, 나라장터 입찰공고 자동화 봇, 공공 수주분석 파이프라인, 대학 6건 2.17억 트랙레코드." />
+<meta name="description" content="반복 업무를 자동화하고 사업 판단을 데이터로 검증하는 이정호의 포트폴리오 — 계약 자동화, 입찰공고 봇, 나라장터 수주 분석, 대학 사업 6건 수주 사례." />
 <meta property="og:title" content="이정호 — 공공수주 · AI 자동화 포트폴리오" />
-<meta property="og:description" content="n8n 워크플로, 입찰공고 자동화 봇, 수주분석 파이프라인, 공공수주 트랙레코드를 직접 눌러 보는 인터랙티브 포트폴리오." />
+<meta property="og:description" content="계약 자동화, 입찰공고 봇, 나라장터 수주 분석과 실제 수주 사례를 직접 눌러 보는 포트폴리오." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1524'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%234da3ff'%3EJH%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -594,10 +594,10 @@
             <div class="term-line"><span class="k">[결과]</span><span class="v">대학 사업 6건 수주 · 합계 <em>2억 1,716만 원</em></span></div>
             <div class="term-flow" aria-hidden="true">
               <span class="term-chip">수집</span><span class="term-arrow">→</span>
-              <span class="term-chip">정규화</span><span class="term-arrow">→</span>
-              <span class="term-chip">판정</span><span class="term-arrow">→</span>
+              <span class="term-chip">정리</span><span class="term-arrow">→</span>
+              <span class="term-chip">선별</span><span class="term-arrow">→</span>
               <span class="term-chip">자동화</span><span class="term-arrow">→</span>
-              <span class="term-chip">수주분석</span>
+              <span class="term-chip">분석</span>
             </div>
           </div>
         </div>
@@ -656,7 +656,7 @@
       <div class="panel wf-panel reveal" id="wf-a" role="tabpanel" aria-labelledby="tab-a">
         <div class="wf-head">
           <div>
-            <div class="wf-title">Workflow A · 강사 계약 5단계 자동화</div>
+            <div class="wf-title">사례 A · 강사 계약 자동화</div>
             <p class="wf-desc">강사·자문 계약 요청 접수부터 계약서 생성, PDF 변환, 전자계약 상신과 드라이브 적재까지 5단계를 n8n과 Slack으로 연결했습니다. 검증을 입구로 옮겨 오류를 되돌리는 왕복을 없앴습니다.</p>
           </div>
           <div class="chips">
@@ -668,14 +668,14 @@
         <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>노드를 클릭하면 입력 · 검증 · 출력 예시가 아래에 표시됩니다.</div>
         <div class="node-row" id="nodes-a" role="tablist" aria-label="Workflow A 노드"></div>
         <div class="node-detail" id="detail-a" aria-live="polite"></div>
-        <div class="callout"><b>트러블슈팅 — 「뒤늦게 잡기」에서 「입구에서 막기」로</b>초기에는 상신 뒤 검토 단계에서 오류를 잡았습니다. 그러면 되돌리는 왕복이 생기고 요청자·강사·계약 담당자 세 사람의 시간이 같이 나갔습니다. 검증 위치를 가장 앞단으로 옮겨, 필수값이 비면 계약서 생성 자체를 하지 않고 요청자에게 무엇이 비었는지 바로 회신합니다. 차단(필수)과 경고(선택)를 나눠 정상 건이 막히지 않게 했습니다.</div>
+        <div class="callout"><b>어려웠던 점 — 오류를 뒤에서 잡지 않고 처음부터 막기</b>초기에는 상신 뒤 검토 단계에서 오류를 잡았습니다. 그러면 되돌리는 왕복이 생기고 요청자·강사·계약 담당자 세 사람의 시간이 같이 나갔습니다. 검증 위치를 가장 앞단으로 옮겨, 필수값이 비면 계약서 생성 자체를 하지 않고 요청자에게 무엇이 비었는지 바로 회신합니다. 차단(필수)과 경고(선택)를 나눠 정상 건이 막히지 않게 했습니다.</div>
       </div>
 
       <!-- Workflow B -->
       <div class="panel wf-panel reveal" id="wf-b" role="tabpanel" aria-labelledby="tab-b" hidden>
         <div class="wf-head">
           <div>
-            <div class="wf-title">Workflow B · 외부 견적서 27노드 자동 산출 엔진</div>
+            <div class="wf-title">사례 B · 견적서 자동 작성</div>
             <p class="wf-desc">Slack 견적요청·웹 입력 양식으로 들어온 요청을 유형별로 분기해 공식 양식 사본을 채우고, 11종 검증을 통과한 건만 견적서 탭만 PDF로 변환해 링크를 회신합니다.</p>
           </div>
           <div class="chips">
@@ -699,14 +699,14 @@
           <ul class="check-list" id="check-list"></ul>
         </div>
 
-        <div class="callout"><b>트러블슈팅 — 내부 페이지가 딸려 나가지 않도록 구조로 막기</b>통합 문서를 통째로 PDF로 내보내면 외부에 나가면 안 되는 원가·마진·내부 P&amp;L 탭까지 붙습니다. 사람이 매번 범위를 판단하는 대신 <strong>견적서 탭만</strong> 탭 단위로 내보내도록 고정했고, 최종 회신 전에 요청자 미리보기 승인 단계를 두었습니다.</div>
+        <div class="callout"><b>어려웠던 점 — 내부 자료가 밖으로 나가지 않게 막기</b>통합 문서를 통째로 PDF로 내보내면 외부에 나가면 안 되는 원가·마진·내부 P&amp;L 탭까지 붙습니다. 사람이 매번 범위를 판단하는 대신 <strong>견적서 탭만</strong> 탭 단위로 내보내도록 고정했고, 최종 회신 전에 요청자 미리보기 승인 단계를 두었습니다.</div>
       </div>
 
       <!-- Workflow C -->
       <div class="panel wf-panel reveal" id="wf-c" role="tabpanel" aria-labelledby="tab-c" hidden>
         <div class="wf-head">
           <div>
-            <div class="wf-title">Workflow C · 교육 안내 메일 자동화 (mail-bot)</div>
+            <div class="wf-title">사례 C · 교육 안내 메일 자동 발송</div>
             <p class="wf-desc">회당 30~50명에게 개인별로 다른 안내를 1인 1메일로 발송하고, 발송 대장 기록과 반송(DSN) 추적·재발송까지 자동화했습니다.</p>
           </div>
           <div class="chips">
@@ -718,7 +718,7 @@
         <div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>노드를 클릭하면 입력 · 검증 · 출력 예시가 아래에 표시됩니다.</div>
         <div class="node-row" id="nodes-c" role="tablist" aria-label="Workflow C 노드"></div>
         <div class="node-detail" id="detail-c" aria-live="polite"></div>
-        <div class="callout"><b>트러블슈팅 — 1인 1메일과 숨은참조의 기준, 그리고 반송은 상태값</b>개인별 값이 다르면 1인 1메일, 공통 자료만 보내면 숨은참조 단일 발송으로 기준을 고정했습니다. 반송(DSN·mailer-daemon) 메일을 주기적으로 조회해 원본 명단·연락처와 대조하고 대체 주소로 재발송하며, 발송 대장에 상태(발송·반송·재발송 완료)를 남겨 회차 종료 뒤 누가 못 받았는지 바로 답할 수 있게 했습니다.</div>
+        <div class="callout"><b>어려웠던 점 — 누구에게 어떻게 보낼지 기준 정하기</b>개인별 값이 다르면 1인 1메일, 공통 자료만 보내면 숨은참조 단일 발송으로 기준을 고정했습니다. 반송(DSN·mailer-daemon) 메일을 주기적으로 조회해 원본 명단·연락처와 대조하고 대체 주소로 재발송하며, 발송 대장에 상태(발송·반송·재발송 완료)를 남겨 회차 종료 뒤 누가 못 받았는지 바로 답할 수 있게 했습니다.</div>
       </div>
     </div>
   </section>
@@ -733,10 +733,10 @@
       </div>
 
       <div class="stat-strip reveal">
-        <div class="stat-box"><div class="s-num">90분 → 10분</div><div class="s-label">공고 탐색 리드타임 (89% 단축)</div></div>
+        <div class="stat-box"><div class="s-num">90분 → 10분</div><div class="s-label">공고 찾는 시간 (89% 단축)</div></div>
         <div class="stat-box"><div class="s-num">12<small>곳</small></div><div class="s-label">기관·대학 게시판 추가 커버</div></div>
-        <div class="stat-box"><div class="s-num">3중<small>안전망</small></div><div class="s-label">GitHub Actions + 외부 크론 + 내부 백업</div></div>
-        <div class="stat-box"><div class="s-num">7단<small>아키텍처</small></div><div class="s-label">수집 → 판정 → 전달 · 공휴일 자동 스킵</div></div>
+        <div class="stat-box"><div class="s-num">3중<small>백업</small></div><div class="s-label">한 곳이 멈춰도 다른 곳에서 실행</div></div>
+        <div class="stat-box"><div class="s-num">7<small>단계</small></div><div class="s-label">모으기 → 고르기 → 보내기 · 공휴일 제외</div></div>
       </div>
 
       <div class="reveal">
@@ -806,7 +806,7 @@
 
         <div>
           <div class="panel">
-            <h3 style="font-size:16px; font-weight:750; margin-bottom:10px;">3단 판정 기준</h3>
+            <h3 style="font-size:16px; font-weight:750; margin-bottom:10px;">공고를 고르는 기준</h3>
             <div class="slack-msg" style="margin-bottom:8px">
               <div class="m-title" style="font-size:14px">✅ 확실포함</div>
               <div style="font-size:13px; color:var(--muted); margin-top:4px">강한 사업 신호를 통과했거나, 과거에 실무자가 고른 공고와 유사해 우선 노출로 승격된 건 → 카드 상단 노출</div>
@@ -837,14 +837,15 @@
         <div class="sec-eyebrow">03 — 데이터 분석</div>
         <h2>어디에 제안할지, 감이 아니라 데이터로 정합니다</h2>
         <p class="sec-lead">봇은 오늘 볼 공고를 줄여 주지만, <strong>어느 사업에 제안해야 이기는지</strong>는 알려 주지 않습니다. 그래서 102주치 개찰 결과 309,418건과 입찰공고 44,755건을 분석해, 제안 인력을 어디에 먼저 쓸지 정했습니다.</p>
+      <div class="callout blue reveal" style="margin-top:18px"><b>최신 분석에서 바뀐 결론</b>과거 입찰 21건(수주 10건·실주 11건)을 다시 확인했더니, 사전 미팅을 했는지는 수주와 실주를 가르지 못했습니다. 실주 11건도 전부 사전 미팅을 했지만 공개경쟁에서 떨어졌습니다. 그래서 방향을 “참여 건수를 늘리기”에서 “경쟁 구조를 보고 들어갈 사업을 고르기”로 바꿨습니다. 대학 자체 예산 공개입찰은 1승 7패였고, 예측 모델도 수주와 실주를 충분히 나누지 못해 점수를 결정에 쓰지 않기로 했습니다.</div>
       </div>
 
       <div class="pipe-line reveal">
-        <span class="pipe-step"><b>01</b>Open API 백필 (102주)</span><span class="pipe-arrow">→</span>
-        <span class="pipe-step"><b>02</b>단위 분리·정규화</span><span class="pipe-arrow">→</span>
-        <span class="pipe-step"><b>03</b>정합성 검증 (pytest)</span><span class="pipe-arrow">→</span>
-        <span class="pipe-step"><b>04</b>5종 신호 산출 (S0~S4)</span><span class="pipe-arrow">→</span>
-        <span class="pipe-step"><b>05</b>대시보드·리포트</span>
+        <span class="pipe-step"><b>01</b>102주치 데이터 모으기</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>02</b>같은 기준으로 정리</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>03</b>숫자가 맞는지 자동 확인</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>04</b>기회 신호 5가지 찾기</span><span class="pipe-arrow">→</span>
+        <span class="pipe-step"><b>05</b>결정에 쓸 수 있게 정리</span>
       </div>
 
       <div class="viz-grid reveal">
@@ -899,7 +900,7 @@
       <div class="panel reveal" id="budget" style="margin-top:24px">
         <div class="wf-head" style="margin-bottom:2px">
           <div>
-            <div class="wf-title">차트 1 · 2027 부처별 AI·인재 예산 사분면</div>
+            <div class="wf-title">어느 부처 예산이 늘고 있나</div>
             <p class="wf-desc">X축은 우리 사업(공공·대학·재직자 AI 교육)과 직접 연결되는 <strong>2027 AI·인재 사업 예산</strong>, Y축은 <strong>부처 예산 증감률 − 정부 평균(+13.3%)</strong>입니다. 점 크기가 사업 예산 규모를 나타냅니다. 사분면 버튼으로 걸러 보고, 점을 눌러 부처별 근거를 보세요.</p>
           </div>
           <div class="chips"><span class="chip">2026.12.2 국회 확정</span><span class="chip teal">6개 부처</span></div>
@@ -925,7 +926,7 @@
       <div class="panel reveal" id="net-chart" style="margin-top:16px">
         <div class="wf-head" style="margin-bottom:2px">
           <div>
-            <div class="wf-title">차트 2 · 2026 수주 사업 Net 공헌이익 3구간</div>
+            <div class="wf-title">수주해도 실제로 남는 사업은 어떤 구조인가</div>
             <p class="wf-desc">같은 ‘수주’라도 원가 구조가 다르면 남는 비율이 달라집니다. 2026년 수주 사업의 Net 견적을 원가 구조로 3구간으로 나누고, 구간마다 <strong>최소 마진 하한선</strong>을 숫자로 고정했습니다. 탭을 눌러 구간을 바꾸면 원가 구조와 하한선 근거가 바뀝니다.</p>
           </div>
           <div class="chips"><span class="chip gold">가중평균 30.5~33.3%</span><span class="chip">2026 Net 견적</span></div>
@@ -945,7 +946,7 @@
         <p class="quad-note">Net 공헌이익 = 공급가 − 직접원가. 2026년 수주 사업의 Net 견적서를 원가 구조로 묶어 구간화했고, 개별 사업·기관·금액은 표기하지 않았습니다. 가중평균은 금액 가중이라, 큰 금액이 몰린 구간의 영향이 단건 평균보다 큽니다 — 그래서 30.5~33.3%가 21~35% 구간 안에 놓입니다.</p>
       </div>
 
-      <h3 style="font-size:17px; font-weight:750; margin:26px 0 12px;" class="reveal">차트 3 · 사업발굴 신호 5종 (S0 ~ S4)</h3>
+      <h3 style="font-size:17px; font-weight:750; margin:26px 0 12px;" class="reveal">새 사업을 먼저 알아채는 신호 5가지</h3>
       <div class="signals reveal">
         <div class="signal">
           <span class="sig-code">S0</span>
@@ -979,7 +980,7 @@
         </div>
       </div>
 
-      <div class="callout blue reveal"><b>트러블슈팅 — 1:N 조인에서 지표가 3배로 부풀던 문제</b>개찰결과(참여업체 단위 행)와 입찰공고(공고 단위 행)를 공고번호만으로 붙이면 행이 업체 수만큼 늘어 금액·건수가 3배까지 부풀려졌습니다. 표는 그럴듯한데 숫자가 틀린, 가장 위험한 형태의 오류였습니다. 복합키(공고번호+차수+참여업체)로 단위를 먼저 맞추고, 집계 후 건수·금액이 원본과 일치하는지 pytest로 자동 검증하도록 방어했습니다.</div>
+      <div class="callout blue reveal"><b>어려웠던 점 — 숫자가 3배로 부풀려진 오류 잡기</b>개찰결과(참여업체 단위 행)와 입찰공고(공고 단위 행)를 공고번호만으로 붙이면 행이 업체 수만큼 늘어 금액·건수가 3배까지 부풀려졌습니다. 표는 그럴듯한데 숫자가 틀린, 가장 위험한 형태의 오류였습니다. 복합키(공고번호+차수+참여업체)로 단위를 먼저 맞추고, 집계 후 건수·금액이 원본과 일치하는지 pytest로 자동 검증하도록 방어했습니다.</div>
     </div>
   </section>
 
