@@ -675,7 +675,7 @@
             <p class="wf-desc">강사·자문 계약 요청 접수부터 계약서 생성, PDF 변환, 전자계약 상신과 드라이브 적재까지 5단계를 n8n과 Slack으로 연결했습니다. 검증을 입구로 옮겨 오류를 되돌리는 왕복을 없앴습니다.</p>
           </div>
           <div class="chips">
-            <span class="chip teal">4일 → 1일 (75% 단축)</span>
+            <span class="chip teal">평균 4일 → 최대 2일</span>
             <span class="chip">3일 만에 구축</span>
             <span class="chip">6건 추가 소통 없이 처리</span>
           </div>
@@ -886,14 +886,6 @@
           <div class="viz-desc">낙찰률 84~99.7% (초기 개찰 53건 표본) — 참여 업체 수와 투찰률로 이길 구간을 가릅니다.</div>
         </div>
 
-        <div class="viz">
-          <div class="viz-top"><div class="viz-kpi">30.5~33.3<small>%</small></div><div class="viz-label">Net 공헌이익 (가중평균)</div></div>
-          <div class="gauge" role="img" aria-label="Net 공헌이익 30.5~33.3% 구간">
-            <div class="gauge-track"><div class="gauge-zone"></div></div>
-            <div class="gauge-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-          </div>
-          <div class="gauge-note">2026년 수주 사업 Net 견적 기준 — 최소 마진 하한선을 감이 아니라 숫자로 고정 · <a href="#net-chart">구간별로 보기 ↓</a></div>
-        </div>
 
         <div class="viz">
           <div class="viz-top"><div class="viz-kpi">102<small>주</small></div><div class="viz-label">데이터 규모 (2025-01 ~ 2026-12)</div></div>
@@ -937,29 +929,6 @@
         <p class="quad-note">기준 — <b>2027년도 예산안 및 기금운용계획안</b>(2026.12.2 국회 본회의 의결 확정본). Y축은 부처 총예산 증감률에서 정부 전체 증감률(+13.3%)을 뺀 값이라, 0보다 크면 “정부 평균보다 빠르게 늘었다”는 뜻입니다. 부처별 증감률의 기준연도가 다릅니다 — <b>과기정통부만 2026년 추경 대비</b>, 나머지는 2026년 본예산 대비입니다. X축 금액은 부처 총액이 아니라 우리 사업과 붙는 AI·인재 사업분만 집계한 값이라, 이 사업들만으로 부처 총액을 나눈 비중으로 읽으면 안 됩니다. <b>*산업통상부</b>는 인력양성 세부 단가가 확정 보도자료에 공개되지 않아, X축에 제조AI 전환 사업(3조 7,090억)을 참고값으로 넣었습니다(점선 테두리).</p>
       </div>
 
-      <!-- chart 2 -->
-      <div class="panel reveal" id="net-chart" style="margin-top:16px">
-        <div class="wf-head" style="margin-bottom:2px">
-          <div>
-            <div class="wf-title">수주해도 실제로 남는 사업은 어떤 구조인가</div>
-            <p class="wf-desc">같은 ‘수주’라도 원가 구조가 다르면 남는 비율이 달라집니다. 2026년 수주 사업의 Net 견적을 원가 구조로 3구간으로 나누고, 구간마다 <strong>최소 마진 하한선</strong>을 숫자로 고정했습니다. 탭을 눌러 구간을 바꾸면 원가 구조와 하한선 근거가 바뀝니다.</p>
-          </div>
-          <div class="chips"><span class="chip gold">가중평균 30.5~33.3%</span><span class="chip">2026 Net 견적</span></div>
-        </div>
-        <div class="quad-filters" style="margin-top:16px" role="tablist" aria-label="Net 구간 선택">
-          <button class="net-tab" type="button" data-net="all" aria-pressed="true">전체</button>
-          <button class="net-tab" type="button" data-net="vod" aria-pressed="false">VOD 단독 100%</button>
-          <button class="net-tab" type="button" data-net="short" aria-pressed="false">단기·중소 AI 45~70%</button>
-          <button class="net-tab" type="button" data-net="large" aria-pressed="false">대규모 위탁 21~35%</button>
-        </div>
-        <div class="net-body">
-          <div>
-            <div class="net-scale" id="net-scale"></div>
-          </div>
-          <div class="qpanel" id="net-panel" aria-live="polite"></div>
-        </div>
-        <p class="quad-note">Net 공헌이익 = 공급가 − 직접원가. 2026년 수주 사업의 Net 견적서를 원가 구조로 묶어 구간화했고, 개별 사업·기관·금액은 표기하지 않았습니다. 가중평균은 금액 가중이라, 큰 금액이 몰린 구간의 영향이 단건 평균보다 큽니다 — 그래서 30.5~33.3%가 21~35% 구간 안에 놓입니다.</p>
-      </div>
 
       <h3 style="font-size:17px; font-weight:750; margin:26px 0 12px;" class="reveal">새 사업을 먼저 알아채는 신호 5가지</h3>
       <div class="signals reveal">
@@ -1084,7 +1053,7 @@
               <tr><td>Data · SQL</td><td>Python, SQL(BigQuery·DuckDB), Pandas</td><td><span class="lvl high">상</span></td><td>개찰·공고 데이터 적재·정제, 복합키 정합성 검증</td></tr>
               <tr><td>자동화</td><td>n8n, GitHub Actions, Apps Script, Slack API</td><td><span class="lvl high">상</span></td><td>계약 5단계 · 견적 27노드 · 수집 봇 · 메일 발송</td></tr>
               <tr><td>AI 활용</td><td>Claude Code, Codex, Gemini — 구현·리뷰·교차검증 역할 분리</td><td><span class="lvl high">상</span></td><td>파이프라인 구현, 코드·SQL 약점 점검, 원문 대조</td></tr>
-              <tr><td>BI</td><td>자체 웹 대시보드(SVG · Vanilla JS), BigQuery 뷰</td><td><span class="lvl mid">중</span></td><td>수주분석 사분면·Net 구간 인터랙티브 차트, 당일 공고 목록(정렬·필터·검색)</td></tr>
+              <tr><td>BI</td><td>자체 웹 대시보드(SVG · Vanilla JS), BigQuery 뷰</td><td><span class="lvl mid">중</span></td><td>수주분석 인터랙티브 차트, 당일 공고 목록(정렬·필터·검색)</td></tr>
               <tr><td>문서 처리</td><td>hwp·hwpx·pdf 텍스트 추출, 정규식</td><td><span class="lvl mid">중</span></td><td>첨부 공고문 참가자격 문구 탐지</td></tr>
               <tr><td>디자인</td><td>Figma</td><td><span class="lvl base">기초</span></td><td>화면 구조·흐름 수준의 와이어프레임 (디자인 시스템 운영 경험 없음)</td></tr>
             </tbody>
@@ -1783,109 +1752,6 @@
       if(ev.target && ev.target.getAttribute && ev.target.getAttribute("data-qback")){
         quadState.sel = null;
         paintQuad();
-      }
-    });
-  }
-
-  /* ================= chart 2 — net contribution segments ================= */
-  var NET_AVG_LO = 30.5, NET_AVG_HI = 33.3;
-  var NET_SEGS = [
-    {id:"vod", label:"VOD 단독", range:"100%", lo:100, hi:100, head:"VOD 단독 100%",
-     name:"온라인 VOD 단독 판매",
-     cost:"원가는 콘텐츠 제작비 한 번뿐입니다. 판매가 늘어도 추가 원가가 붙지 않습니다.",
-     floor:"하한선이 아니라 <b>판매량</b>이 문제입니다. 팔리지 않으면 마진 100%도 의미가 없습니다.",
-     judge:"이미 만든 콘텐츠를 다시 파는 구조인지가 유일한 기준입니다. 신규 제작이 끼면 이 구간이 아닙니다."},
-    {id:"short", label:"단기·중소 AI", range:"45~70%", lo:45, hi:70, head:"단기·중소 AI 45~70%",
-     name:"공공·기업 재직자 단기 특강 · 대학 계절학기",
-     cost:"강사 인건비와 교재·운영비가 원가의 대부분입니다. 인원이 적고 기간이 짧아 고정비가 얇습니다.",
-     floor:"<b>45%</b> — 이 아래로 내려가면 강사 섭외와 품질관리 여력이 사라져 다음 회차 재계약이 끊깁니다.",
-     judge:"단건 마진이 좋아 보여도, 같은 고객의 다음 학기·다음 회차로 이어지는지를 함께 봅니다."},
-    {id:"large", label:"대규모 위탁", range:"21~35%", lo:21, hi:35, head:"대규모 위탁 21~35%",
-     name:"국가R&D · 대형 장기 위탁",
-     cost:"외주 개발·장비·시설·상주 운영 인력이 직접원가로 들어가 마진율이 낮아집니다.",
-     floor:"<b>21%</b> — 손익분기 방어선입니다. 이 아래는 금액이 커도 남는 게 없습니다.",
-     judge:"금액·기간이 커서 가중평균을 끌어올립니다. 이 구간만 늘리면 마진율은 내려가지만 총이익은 커집니다."}
-  ];
-  var netState = {sel:"all"};
-
-  function buildNet(){
-    var host = $("#net-scale");
-    if(!host) return;
-    host.innerHTML = NET_SEGS.map(function(s){
-      var lo = s.lo, w = s.hi - s.lo;
-      if(s.hi >= 97){ lo = 95; w = 5; }
-      else if(w < 6){ lo = s.lo - 2.6; w = 5.2; }
-      return '<button class="net-row" type="button" data-net="' + s.id + '" aria-pressed="false">' +
-        '<span class="net-row-top"><b>' + esc(s.label) + '</b><em>' + esc(s.range) + '</em></span>' +
-        '<span class="net-track">' +
-          '<span class="net-band" style="left:' + lo + '%; width:' + w + '%"></span>' +
-          '<span class="net-avg" style="left:' + NET_AVG_LO + '%; width:' + (NET_AVG_HI - NET_AVG_LO) + '%"></span>' +
-        '</span>' +
-      '</button>';
-    }).join("") +
-    '<div class="net-ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>' +
-    '<div class="net-legend"><i></i>금색 점선 구간 = 2026년 가중평균 Net 30.5~33.3% (금액 가중)</div>';
-    paintNet();
-  }
-
-  function netPanel(){
-    var host = $("#net-panel");
-    if(!host) return;
-    if(netState.sel === "all"){
-      host.innerHTML =
-        '<div class="qp-kicker">2026 수주 사업 · Net 견적</div>' +
-        '<h4>구간마다 버는 방식이 다릅니다</h4>' +
-        '<div class="qp-stats">' +
-          '<div class="qp-stat"><span>가중평균 Net</span><b>30.5~33.3%</b></div>' +
-          '<div class="qp-stat"><span>구간</span><b>3개</b></div>' +
-        '</div>' +
-        '<ul class="qp-list">' + NET_SEGS.map(function(s){
-          return '<li><b>' + esc(s.label) + '</b> ' + esc(s.range) + '<small>' + esc(s.name) + '</small></li>';
-        }).join("") + '</ul>' +
-        '<div class="qp-move"><b>읽는 법</b>가중평균이 21~35% 구간 안에 놓이는 건 금액 가중 때문입니다. 단건 마진이 좋은 단기 특강만 늘려도 총이익은 크게 늘지 않고, 대형 위탁만 늘리면 마진율이 떨어집니다 — 사업 믹스로 판단해야 합니다.</div>';
-      return;
-    }
-    var s = NET_SEGS.filter(function(x){ return x.id === netState.sel; })[0];
-    if(!s) return;
-    host.innerHTML =
-      '<div class="qp-kicker">구간 · ' + esc(s.range) + '</div>' +
-      '<h4>' + esc(s.head) + '</h4>' +
-      '<div class="qp-stats">' +
-        '<div class="qp-stat"><span>구간 Net</span><b>' + esc(s.range) + '</b></div>' +
-        '<div class="qp-stat"><span>대표 사업</span><b style="font-size:12.5px">' + esc(s.name) + '</b></div>' +
-      '</div>' +
-      '<ul class="qp-list">' +
-        '<li><b>원가 구조</b><small style="color:#c4d3e5; font-size:12.5px">' + esc(s.cost) + '</small></li>' +
-        '<li><b>최소 마진 하한선</b><small style="color:#c4d3e5; font-size:12.5px">' + s.floor + '</small></li>' +
-        '<li><b>판단 기준</b><small style="color:#c4d3e5; font-size:12.5px">' + esc(s.judge) + '</small></li>' +
-      '</ul>';
-  }
-
-  function paintNet(){
-    $all(".net-row").forEach(function(r){
-      r.setAttribute("aria-pressed", r.getAttribute("data-net") === netState.sel ? "true" : "false");
-    });
-    $all(".net-tab").forEach(function(b){
-      b.setAttribute("aria-pressed", b.getAttribute("data-net") === netState.sel ? "true" : "false");
-    });
-    netPanel();
-  }
-
-  buildNet();
-  $all(".net-tab").forEach(function(b){
-    b.addEventListener("click", function(){
-      netState.sel = b.getAttribute("data-net");
-      paintNet();
-    });
-  });
-  var netScaleHost = $("#net-scale");
-  if(netScaleHost){
-    netScaleHost.addEventListener("click", function(ev){
-      var el = ev.target;
-      while(el && el !== netScaleHost && !(el.getAttribute && el.getAttribute("data-net"))) el = el.parentNode;
-      if(el && el.getAttribute && el.getAttribute("data-net")){
-        netState.sel = el.getAttribute("data-net");
-        paintNet();
       }
     });
   }
